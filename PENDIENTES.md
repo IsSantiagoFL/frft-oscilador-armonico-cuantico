@@ -58,7 +58,7 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 
 ## Fase 3 — Informe generado
 
-- [x] Redactar el informe extenso en PDF (`fase-3/entregables/informe/informe.pdf`, 27 páginas), con la carátula de la Fase 2 cambiando «2DA FASE» por «3RA FASE».
+- [x] Redactar el informe extenso en PDF (`fase-3/entregables/informe/informe.pdf`, 24 páginas), con la carátula de la Fase 2 cambiando «2DA FASE» por «3RA FASE».
 - [ ] Confirmar con el docente que este informe corresponde exactamente al entregable solicitado para la Fase 3.
 - [ ] Revisar la fecha de la carátula: se conservó «Noviembre de 2026», igual que en la Fase 2.
 - [ ] Revisión final del texto por los integrantes antes de la entrega.

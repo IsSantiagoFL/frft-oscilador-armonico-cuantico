@@ -79,7 +79,7 @@ Solórzano Ari, Daniel Steve\\[0.45cm]
 
 Se estudia, mediante experimentos computacionales, la relación entre la Transformada Fraccional de Fourier (FrFT) y la evolución temporal de sistemas cuánticos unidimensionales y multidimensionales. Partiendo de la identidad exacta $e^{-itH}=e^{-it/2}\FrFT_t$ del oscilador armónico, se verifica primero la versión base del estudio y se la extiende a un período completo, a estados no triviales y al espacio de fases mediante la función de Wigner. Luego se analizan tres sistemas en los que la correspondencia sigue siendo exacta: los osciladores armónicos bidimensional (isótropo, anisótropo e inconmensurable) y tridimensional, y el oscilador sometido a un campo uniforme. También se analizan dos sistemas en los que deja de valer: el pozo de potencial infinito y el oscilador anarmónico cuártico. En cada caso, el estado propagado por la FrFT se compara con una referencia exacta independiente (analítica o de mecánica matricial) y con la solución numérica de Schrödinger por diferencias finitas, usando la fidelidad, la norma, el error de densidad y el error $L^2$.
 
-En los sistemas cuadráticos confinantes, la FrFT (separable o desplazada) reproduce la evolución exacta con $1-F\le 3\times10^{-14}$. En el pozo infinito, incluso la mejor FrFT posible, con la frecuencia y el ángulo optimizados en cada instante, baja a fidelidades de $0{,}17$. En el oscilador anarmónico la pérdida es gradual y escala como $1-F\propto\lambda^{2}$. Los resultados se explican por un criterio único: la FrFT introduce fases lineales en el índice de la base de Hermite, así que solo propaga exactamente los sistemas de espectro equiespaciado con autofunciones de Hermite. Clásicamente, estos son los sistemas isócronos de flujo elíptico. Además, se identifican y separan sistemáticamente los errores numéricos (discretización, truncamiento del dominio, muestreo del núcleo cerca de $\alpha=k\pi$) de los efectos físicos. Todas las simulaciones son reproducibles con un solo comando y cumplen 33 criterios cuantitativos de aceptación.
+En los sistemas cuadráticos confinantes, la FrFT (separable o desplazada) reproduce la evolución exacta con $1-F\le 3\times10^{-14}$. En el pozo infinito, incluso la mejor FrFT posible, con la frecuencia y el ángulo optimizados en cada instante, baja a fidelidades de $0{,}17$. En el oscilador anarmónico la pérdida es gradual y escala como $1-F\propto\lambda^{2}$. Los resultados se explican por un criterio único: la FrFT introduce fases lineales en el índice de la base de Hermite, así que solo propaga exactamente los sistemas de espectro equiespaciado con autofunciones de Hermite. Clásicamente, estos son los sistemas isócronos de flujo elíptico. Además, se identifican y separan sistemáticamente los errores numéricos (discretización, truncamiento del dominio, muestreo del núcleo cerca de $\alpha=k\pi$) de los efectos físicos.
 
 \medskip
 \noindent\textbf{Palabras clave:} transformada fraccional de Fourier, oscilador armónico cuántico, propagador, espacio de fases, función de Wigner, transformaciones canónicas lineales, simulación numérica.
@@ -104,7 +104,7 @@ En la fase anterior de este trabajo se verificó numéricamente, para el oscilad
   \item ¿En qué sistemas deja de serlo, por qué, y cómo se distingue esa falla física de los errores propios del método numérico?
 \end{enumerate}
 
-Para responderlas se construyó una batería de nueve experimentos computacionales reproducibles. Los cuatro primeros verifican y amplían los resultados del oscilador unidimensional. Los tres siguientes estudian sistemas en los que la correspondencia se mantiene: el oscilador 2D, el oscilador 3D y el oscilador en un campo uniforme. Los dos últimos analizan contraejemplos: el pozo infinito y el oscilador anarmónico. El informe se organiza así: la sección~\ref{sec:objetivos} presenta los objetivos, la sección~\ref{sec:teoria} el marco teórico, la sección~\ref{sec:metodo} la metodología numérica, la sección~\ref{sec:resultados} los resultados, la sección~\ref{sec:discusion} la discusión física y matemática, y la sección~\ref{sec:conclusiones} las conclusiones. El anexo~\ref{sec:anexo} documenta la reproducibilidad.
+Para responderlas se construyó una batería de nueve experimentos computacionales. Los cuatro primeros verifican y amplían los resultados del oscilador unidimensional. Los tres siguientes estudian sistemas en los que la correspondencia se mantiene: el oscilador 2D, el oscilador 3D y el oscilador en un campo uniforme. Los dos últimos analizan contraejemplos: el pozo infinito y el oscilador anarmónico. El informe se organiza así: la sección~\ref{sec:objetivos} presenta los objetivos, la sección~\ref{sec:teoria} el marco teórico, la sección~\ref{sec:metodo} la metodología numérica, la sección~\ref{sec:resultados} los resultados, la sección~\ref{sec:discusion} la discusión física y matemática, y la sección~\ref{sec:conclusiones} las conclusiones.
 
 % ---------------------------------------------------------------- 2
 \section{Objetivos}\label{sec:objetivos}
@@ -114,7 +114,7 @@ Determinar numérica y teóricamente en qué condiciones la Transformada Fraccio
 
 \subsection*{Objetivos específicos}
 \begin{enumerate}
-  \item Verificar la reproducibilidad de los resultados de la fase anterior y extender la comparación Schrödinger--FrFT a un período completo y a estados no triviales.
+  \item Verificar los resultados de la fase anterior y extender la comparación Schrödinger--FrFT a un período completo y a estados no triviales.
   \item Caracterizar la rotación del espacio de fases mediante la función de Wigner.
   \item Derivar y comprobar la relación Hamiltoniano--evolución--FrFT para los osciladores 2D y 3D y para el oscilador en un campo uniforme.
   \item Cuantificar la pérdida de fidelidad de la FrFT en el pozo infinito y en el oscilador anarmónico, frente a la mejor FrFT posible.
@@ -194,7 +194,7 @@ así que aparece una componente cuadrática en $n$, proporcional a $\lambda$.
 \section{Metodología}\label{sec:metodo}
 
 \subsection{Discretización y Schrödinger numérico}
-Se usa una malla uniforme de $N$ puntos interiores en $(-L,L)$, con $dx=2L/(N+1)$ y condición de Dirichlet en $\pm L$, igual que en la fase anterior. El laplaciano se aproxima con diferencias centradas de tres puntos. En 2D y 3D el Hamiltoniano se construye como suma de Kronecker de los Hamiltonianos 1D. La evolución $e^{-iHt}\psi_0$ del Hamiltoniano discretizado se calcula exactamente: por diagonalización en 1D ($N\le3000$) y con \texttt{scipy.sparse.linalg.expm\_multiply} en 2D y 3D. Así, el único error del ``Schrödinger numérico'' es el de la discretización espacial. A primer orden,
+Se usa una malla uniforme de $N$ puntos interiores en $(-L,L)$, con $dx=2L/(N+1)$ y condición de Dirichlet en $\pm L$, igual que en la fase anterior. El laplaciano se aproxima con diferencias centradas de tres puntos. En 2D y 3D el Hamiltoniano se construye como suma de Kronecker de los Hamiltonianos 1D. La evolución $e^{-iHt}\psi_0$ del Hamiltoniano discretizado se calcula exactamente: por diagonalización en 1D ($N\le3000$) y mediante la acción de la exponencial de una matriz dispersa en 2D y 3D. Así, el único error del ``Schrödinger numérico'' es el de la discretización espacial. A primer orden,
 \begin{equation}\label{eq:errFD}
   H_{\rm FD}=H-\frac{dx^2}{24}p^4+O(dx^4)\quad\Rightarrow\quad \delta E_n=-\frac{dx^2}{32}\left(2n^2+2n+1\right),
 \end{equation}
@@ -222,16 +222,16 @@ de modo que cada núcleo cumple $|\cot|\le1$. En los barridos masivos sobre $(\o
   \varepsilon_\rho&=\int\big||\psi_a|^2-|\psi_b|^2\big|\,dx &&\text{(error de densidad, entre 0 y 2)}\\
   \varepsilon_{L^2}&=\|\psi_a-\psi_b\| &&\text{(error $L^2$; incluye la fase global)}
 \end{align}
-En los contraejemplos se compara la referencia exacta con tres FrFT de exigencia creciente: (a)~la FrFT de frecuencia ajustada al estado inicial; (b)~la mejor FrFT con $\alpha=\omega t$, optimizando $\omega$ en cada instante; y (c)~la mejor FrFT de \emph{cualquier} $(\omega,\alpha)$. Las optimizaciones combinan una rejilla con un refinamiento continuo (\texttt{scipy.optimize}). Si incluso (c) falla, no existe FrFT ordinaria que haga de propagador.
+En los contraejemplos se compara la referencia exacta con tres FrFT de exigencia creciente: (a)~la FrFT de frecuencia ajustada al estado inicial; (b)~la mejor FrFT con $\alpha=\omega t$, optimizando $\omega$ en cada instante; y (c)~la mejor FrFT de \emph{cualquier} $(\omega,\alpha)$. Las optimizaciones combinan una rejilla con un refinamiento continuo. Si incluso (c) falla, no existe FrFT ordinaria que haga de propagador.
 
-\subsection{Criterios de aceptación y reproducibilidad}
-Cada experimento declara criterios cuantitativos de dos tipos: \emph{físicos} (lo que se quiere demostrar) y \emph{controles numéricos} (que acotan el error del método). Un script maestro ejecuta los nueve experimentos, verifica los 33 criterios y regenera todas las tablas y figuras. Las cifras de este informe se generan automáticamente a partir de esos resultados (anexo~\ref{sec:anexo}). Los resultados publicados se obtuvieron con \input{tablas/entorno.tex}.
+\subsection{Criterios de verificación}
+Cada experimento se evaluó con umbrales cuantitativos de dos tipos: \emph{físicos}, que expresan lo que se quiere demostrar, y \emph{controles numéricos}, que acotan el error del método. Las simulaciones se realizaron en Python con las librerías NumPy, SciPy, pandas y Matplotlib.
 
 % ---------------------------------------------------------------- 5
 \section{Resultados}\label{sec:resultados}
 
 \subsection{Verificación de la versión base}
-Se repitió exactamente el cálculo de la fase anterior ($N=512$, $L=8$, $\psi_0=(\varphi_0+\varphi_1)/\sqrt2$, $t=\pi/3$) importando sus funciones originales. El cuadro~\ref{tab:verif} muestra que todos los valores guardados se reproducen. Las diferencias de $\sim10^{-13}$ en las energías se deben al vector inicial aleatorio de ARPACK. Además, se comprobó que el núcleo original cumple $\FrFT_\alpha\varphi_n=e^{-in\alpha}\varphi_n$ con un error de $2\times10^{-11}$ para todo $\alpha$ alejado de $k\pi$.
+Se repitió exactamente el cálculo de la fase anterior ($N=512$, $L=8$, $\psi_0=(\varphi_0+\varphi_1)/\sqrt2$, $t=\pi/3$) con las mismas funciones de entonces. El cuadro~\ref{tab:verif} muestra que todos los valores obtenidos en la fase anterior coinciden con los nuevos cálculos. Las diferencias de $\sim10^{-13}$ en las energías se deben al vector inicial aleatorio del método iterativo de autovalores. Además, se comprobó que el núcleo original cumple $\FrFT_\alpha\varphi_n=e^{-in\alpha}\varphi_n$ con un error de $2\times10^{-11}$ para todo $\alpha$ alejado de $k\pi$.
 
 \begin{table}[H]\centering\small
 \caption{Valores guardados en la fase anterior frente a los recalculados.}\label{tab:verif}
@@ -505,7 +505,7 @@ Sistema & Categoría & $1-F$ FrFT & $1-F$ control\\\midrule
 % ---------------------------------------------------------------- 7
 \section{Conclusiones}\label{sec:conclusiones}
 \begin{enumerate}
-  \item Los resultados de la fase anterior se reproducen hasta $10^{-13}$, y la identidad $e^{-itH}=e^{-it/2}\FrFT_t$ se confirma a nivel de redondeo de máquina durante un período completo, para superposiciones arbitrarias y estados coherentes, incluida la fase global.
+  \item Los resultados de la fase anterior coinciden con los nuevos cálculos hasta $10^{-13}$, y la identidad $e^{-itH}=e^{-it/2}\FrFT_t$ se confirma a nivel de redondeo de máquina durante un período completo, para superposiciones arbitrarias y estados coherentes, incluida la fase global.
   \item La FrFT rota rígidamente la función de Wigner, franjas de interferencia negativas incluidas, con un error relativo de $7\times10^{-5}$. Esto demuestra numéricamente su interpretación como rotación del espacio de fases.
   \item En los osciladores 2D (isótropo, anisótropo e inconmensurable) y 3D, la evolución es una FrFT separable con $1-F\le3\times10^{-14}$. Basta con que cada eje tenga espectro lineal.
   \item En el oscilador en campo uniforme, la evolución es una FrFT desplazada al nuevo centro de equilibrio. La FrFT ordinaria falla según la ley exacta $e^{-f^2(1-\cos t)}$.
@@ -527,36 +527,5 @@ Sistema & Categoría & $1-F$ FrFT & $1-F$ control\\\midrule
 \bibitem{robinett} R.~W.~Robinett, ``Quantum wave packet revivals'', \emph{Phys. Rep.} \textbf{392}(1--2), 1--119 (2004).
 \bibitem{griffiths} D.~J.~Griffiths y D.~F.~Schroeter, \emph{Introduction to Quantum Mechanics}, 3.\textsuperscript{a} ed., Cambridge University Press (2018).
 \end{thebibliography}
-
-% ---------------------------------------------------------------- ANEXO
-\appendix
-\section{Reproducibilidad}\label{sec:anexo}
-
-\subsection{Ejecución}
-Todo el código está en el repositorio del proyecto, en \texttt{fase-2/simulaciones/}. Desde la raíz del repositorio:
-\begin{verbatim}
-pip install -r requirements.txt
-python fase-2/simulaciones/run_all.py
-python fase-3/entregables/informe/generar_tablas.py
-cd fase-3/entregables/informe && latexmk -pdf informe.tex
-\end{verbatim}
-El segundo comando ejecuta los nueve experimentos (unos 90~s), verifica los criterios de aceptación y termina con el mensaje \texttt{TODOS LOS CRITERIOS SE CUMPLEN}. El tercero genera, a partir de los resultados, todas las tablas de este informe. No se usan números aleatorios: la única variación entre corridas es el vector inicial de ARPACK, que afecta a los autovalores en $\sim10^{-14}$.
-
-\subsection{Estructura del código}
-\begin{itemize}
-  \item \texttt{frft\_lib.py}: mallas, Hamiltonianos, base de Hermite, FrFT (núcleo y espectral), métricas y función de Wigner.
-  \item \texttt{exp01} a \texttt{exp09}: un experimento por archivo, con un docstring que explica el objetivo, la física, los parámetros y las salidas.
-  \item \texttt{run\_all.py}: ejecución, verificación y generación del resumen y la tabla de clasificación.
-\end{itemize}
-
-\subsection{Criterios de aceptación}
-\small
-\begin{longtable}{c>{\raggedright}p{7.6cm}ccc}
-\caption{Criterios de aceptación verificados en la corrida publicada.}\label{tab:criterios}\\\toprule
-Exp. & Criterio & Valor & Umbral & Cumple\\\midrule\endfirsthead
-\toprule Exp. & Criterio & Valor & Umbral & Cumple\\\midrule\endhead
-\tabla{t11_criterios}
-\bottomrule
-\end{longtable}
 
 \end{document}
