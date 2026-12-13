@@ -25,3 +25,5 @@ Todas las cifras del informe se leen de `fase-2/resultados/`; ninguna se copia a
 | `entregables/informe/generar_tablas.py` | Genera `tablas/*.tex` a partir de los resultados. |
 | `entregables/informe/escudo_unsa.png` | Escudo de la carátula, extraído del PDF de la Fase 2. |
 | `entregables/informe/informe.pdf` | Informe compilado. |
+| `entregables/articulo/` | Versión artículo a dos columnas (`articulo.tex`, `articulo.pdf`). |
+| `entregables/latex/` | Otra versión del documento de la Fase 3, organizada por secciones (`main.tex`, `sections/`, `references.bib`), preparada aparte. |
