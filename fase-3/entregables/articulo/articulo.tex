@@ -13,6 +13,7 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{float}
+\usepackage{flushend} % equilibra las dos columnas de la última página
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
 \titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
 \titleformat{\subsection}{\small\bfseries\itshape}{\thesubsection.}{0.4em}{}
@@ -131,14 +132,14 @@ Sistema & Categoría & FrFT & Control\\\midrule
 \section{Conclusiones}
 La FrFT es el propagador exacto del oscilador armónico, y rota rígidamente el espacio de fases con precisión de máquina. Adaptada mediante un producto tensorial o una traslación, sigue siendo exacta en los osciladores 2D y 3D y en presencia de un campo uniforme. Falla por completo en el pozo infinito y de forma gradual, $\propto\lambda^2$, en el oscilador anarmónico. El criterio común es el espectro equiespaciado, equivalente al isocronismo clásico: la FrFT propaga exactamente los Hamiltonianos cuadráticos confinantes y solo aproxima a sus perturbaciones pequeñas.
 
-\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
-\bibitem{namias} V.~Namias, \emph{IMA J. Appl. Math.} \textbf{25}, 241 (1980).
-\bibitem{almeida} L.~B.~Almeida, \emph{IEEE Trans. Signal Process.} \textbf{42}, 3084 (1994).
-\bibitem{ozaktas96} H.~M.~Ozaktas, O.~Arikan, M.~A.~Kutay y G.~Bozdağı, \emph{IEEE Trans. Signal Process.} \textbf{44}, 2141 (1996).
-\bibitem{ozaktas_libro} H.~M.~Ozaktas, Z.~Zalevsky y M.~A.~Kutay, \emph{The Fractional Fourier Transform}, Wiley (2001).
-\bibitem{moshinsky} M.~Moshinsky y C.~Quesne, \emph{J. Math. Phys.} \textbf{12}, 1772 (1971).
-\bibitem{hioe} F.~T.~Hioe y E.~W.~Montroll, \emph{J. Math. Phys.} \textbf{16}, 1945 (1975).
-\bibitem{robinett} R.~W.~Robinett, \emph{Phys. Rep.} \textbf{392}, 1 (2004).
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{namias} V.~Namias, ``The fractional order Fourier transform and its application to quantum mechanics'', \emph{IMA Journal of Applied Mathematics}, vol.~25, n.º~3, pp.~241--265, 1980.
+\bibitem{almeida} L.~B.~Almeida, ``The fractional Fourier transform and time-frequency representations'', \emph{IEEE Transactions on Signal Processing}, vol.~42, n.º~11, pp.~3084--3091, 1994.
+\bibitem{ozaktas96} H.~M.~Ozaktas, O.~Arikan, M.~A.~Kutay y G.~Bozdağı, ``Digital computation of the fractional Fourier transform'', \emph{IEEE Transactions on Signal Processing}, vol.~44, n.º~9, pp.~2141--2150, 1996.
+\bibitem{ozaktas_libro} H.~M.~Ozaktas, Z.~Zalevsky y M.~A.~Kutay, \emph{The Fractional Fourier Transform with Applications in Optics and Signal Processing}. Chichester: Wiley, 2001.
+\bibitem{moshinsky} M.~Moshinsky y C.~Quesne, ``Linear canonical transformations and their unitary representation'', \emph{Journal of Mathematical Physics}, vol.~12, n.º~8, pp.~1772--1780, 1971.
+\bibitem{hioe} F.~T.~Hioe y E.~W.~Montroll, ``Quantum theory of anharmonic oscillators. I. Energy levels of oscillators with positive quartic anharmonicity'', \emph{Journal of Mathematical Physics}, vol.~16, n.º~9, pp.~1945--1955, 1975.
+\bibitem{robinett} R.~W.~Robinett, ``Quantum wave packet revivals'', \emph{Physics Reports}, vol.~392, n.º~1--2, pp.~1--119, 2004.
 \end{thebibliography}
 
 \end{document}
