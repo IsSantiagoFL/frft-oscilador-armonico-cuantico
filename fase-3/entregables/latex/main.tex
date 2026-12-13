@@ -1,0 +1,63 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm}
+\onehalfspacing
+\addbibresource{references.bib}
+
+\graphicspath{{figures/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Transformada Fraccional de Fourier y dinámica cuántica},
+    pdfauthor={Proyecto de Investigación Formativa}
+}
+
+\title{\textbf{Transformada Fraccional de Fourier y evolución temporal en sistemas cuánticos}\\[0.5em]
+\large Análisis de validez, extensiones multidimensionales y contraejemplos}
+\author{}
+\date{2026}
+
+\begin{document}
+
+\input{sections/00_portada}
+\pagenumbering{roman}
+\input{sections/01_resumen}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\input{sections/02_introduccion}
+\input{sections/03_marco_teorico}
+\input{sections/04_metodologia}
+\input{sections/05_resultados}
+\input{sections/06_discusion}
+\input{sections/07_conclusiones}
+
+\clearpage
+\printbibliography[title={Referencias}]
+
+\end{document}
