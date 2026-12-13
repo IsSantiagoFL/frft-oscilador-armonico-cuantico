@@ -1,12 +1,30 @@
 \section{Conclusiones}
 
-\textit{Las conclusiones definitivas se redactarán únicamente después de completar las simulaciones de Fase 3.}
+\subsection{Conclusiones establecidas en la Fase 2}
 
-La versión final deberá responder, como mínimo, a los siguientes puntos:
+\begin{enumerate}
+    \item El método numérico reproduce el espectro del oscilador armónico con errores relativos menores a \(3.4\times10^{-4}\) para los seis primeros niveles usando \(N=512\) y \(L=8\).
+
+    \item La propagación de
+    \[
+        \frac{\psi_0+\psi_1}{\sqrt2}
+    \]
+    mediante FrFT a \(t=\pi/3\) presenta fidelidad unitaria dentro de la precisión numérica, mientras que la propagación directa de Schrödinger alcanza \(\mathcal F=0.9999999687\).
+
+    \item Para una superposición con componentes \(n=0,3,7\), la fidelidad mejora de \(0.936\) a prácticamente \(1\) al ampliar el semidominio desde \(L=3.5\) hasta \(L=8\).
+
+    \item La simulación de un estado coherente reproduce una órbita circular en el espacio de fases con errores RMS del orden de \(10^{-3}\).
+
+    \item Los resultados son consistentes con la interpretación de la FrFT como una representación de la evolución armónica.
+\end{enumerate}
+
+\subsection{Conclusiones pendientes de la Fase 3}
+
+Las conclusiones finales se redactarán después de completar los cinco sistemas adicionales. La versión definitiva deberá establecer:
 \begin{enumerate}
     \item qué propiedades permiten la equivalencia exacta entre evolución temporal y FrFT;
     \item qué extensiones multidimensionales conservan la correspondencia;
     \item en qué sistemas deja de funcionar y por qué;
-    \item qué parte de la discrepancia es física y qué parte es numérica;
+    \item qué discrepancias son físicas y cuáles se originan en la aproximación numérica;
     \item cuál es el dominio de aplicabilidad de la FrFT como propagador cuántico.
 \end{enumerate}
