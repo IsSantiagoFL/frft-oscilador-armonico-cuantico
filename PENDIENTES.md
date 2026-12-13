@@ -23,6 +23,17 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 
 ## Fase 3 — Mejoras y ampliación del documento de Fase 2
 
+### Documento LaTeX
+
+- [x] Crear fuente LaTeX modular de Fase 3.
+- [x] Restaurar título, integrantes y docente exactos del documento de Fase 2.
+- [x] Migrar la configuración numérica base.
+- [x] Migrar las tablas y valores cuantitativos de Fase 2.
+- [x] Migrar la discusión y conclusiones de Fase 2 como línea base.
+- [x] Migrar las cuatro referencias científicas originales a BibLaTeX.
+- [ ] Extraer y migrar las seis figuras originales de Fase 2.
+- [ ] Compilar y revisar visualmente el PDF de la versión LaTeX.
+
 ### Casos donde la FrFT funciona
 
 - [ ] Añadir tres sistemas cuánticos adicionales donde la estructura FrFT siga funcionando.
