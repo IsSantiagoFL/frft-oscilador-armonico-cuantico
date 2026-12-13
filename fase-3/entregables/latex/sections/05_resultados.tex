@@ -1,38 +1,155 @@
 \section{Resultados}
 
-\subsection{Resultado base heredado de la Fase 2}
+\subsection{Resultados base de la Fase 2}
 
-\textit{Esta subsección se completará mediante migración fiel del contenido del documento entregado en Fase 2. No debe reconstruirse de memoria ni sustituirse por una versión resumida.}
+Esta sección conserva los resultados cuantitativos de la versión entregada en la Fase 2 y sirve como referencia para las extensiones de la Fase 3.
 
-\subsection{Oscilador armónico cuántico 2D}
+\subsubsection{Espectro de energías del oscilador armónico}
 
+La \cref{tab:espectro_fase2} compara los seis primeros niveles de energía analíticos con los obtenidos mediante la discretización del Hamiltoniano. Los errores relativos permanecen por debajo de \(3.4\times10^{-4}\) para \(n\leq5\) con \(N=512\).
+
+\begin{table}[H]
+\centering
+\caption{Primeros niveles de energía: comparación analítica y numérica.}
+\label{tab:espectro_fase2}
+\begin{tabular}{cccc}
+\toprule
+\(n\) & \(E_n\) exacta & \(E_n\) numérica & Error relativo\\
+\midrule
+0 & 0.500000 & 0.499970 & \(6.08\times10^{-5}\)\\
+1 & 1.500000 & 1.499848 & \(1.01\times10^{-4}\)\\
+2 & 2.500000 & 2.499605 & \(1.58\times10^{-4}\)\\
+3 & 3.500000 & 3.499240 & \(2.17\times10^{-4}\)\\
+4 & 4.500000 & 4.498753 & \(2.77\times10^{-4}\)\\
+5 & 5.500000 & 5.498145 & \(3.37\times10^{-4}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figpendiente{Migrar la figura original del espectro exacto y por diferencias finitas.}{Espectro de energía exacto y obtenido por diferencias finitas.}
+
+Se verificó además la convergencia al incrementar el número de puntos. Para el estado fundamental, el error relativo disminuyó desde \(3.80\times10^{-3}\) con \(N=64\) hasta \(1.5\times10^{-5}\) con \(N=1024\). Para \(n=5\), disminuyó desde \(2.15\times10^{-2}\) hasta \(8.4\times10^{-5}\).
+
+\figpendiente{Migrar la figura original de convergencia espacial.}{Convergencia del espectro al aumentar la resolución espacial.}
+
+\subsubsection{Propagación de una superposición y equivalencia con la FrFT}
+
+Se eligió
+\begin{equation}
+    \psi(x,0)=
+    \frac{\psi_0(x)+\psi_1(x)}{\sqrt2},
+\end{equation}
+y se calculó su evolución hasta \(t=\pi/3\) por expansión espectral, propagación numérica de Schrödinger y FrFT.
+
+\begin{table}[H]
+\centering
+\caption{Indicadores para la propagación a \(t=\pi/3\).}
+\label{tab:propagacion_fase2}
+\begin{tabular}{lcc}
+\toprule
+Indicador & FrFT & Schrödinger numérico\\
+\midrule
+Fidelidad & 1.0000000000 & 0.9999999687\\
+Norma & 1.0000000000 & 1.0000000000\\
+Error \(L_2\) de densidad & \(7.5\times10^{-15}\) & \(1.40\times10^{-4}\)\\
+Energía media & 0.9999088 & 0.9999088\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figpendiente{Migrar la densidad de probabilidad original de la superposición a \(t=\pi/3\).}{Densidad de probabilidad de la superposición a \(t=\pi/3\).}
+
+\subsubsection{Sensibilidad al truncamiento del dominio espacial}
+
+Para la superposición
+\begin{equation}
+    \frac{\psi_0+\psi_3+\psi_7}{\sqrt3},
+\end{equation}
+se mantuvo \(N=256\) y se modificó el semiancho \(L\) del dominio.
+
+\begin{table}[H]
+\centering
+\caption{Efecto del truncamiento espacial.}
+\label{tab:truncamiento_fase2}
+\begin{tabular}{cccc}
+\toprule
+\(L\) & Fidelidad \(\mathcal F\) & Error de norma & Error \(L_2\)\\
+\midrule
+3.5 & 0.936071 & \(1.11\times10^{-1}\) & \(1.47\times10^{-1}\)\\
+4.0 & 0.990238 & \(2.65\times10^{-2}\) & \(4.82\times10^{-2}\)\\
+4.5 & 0.999227 & \(1.40\times10^{-3}\) & \(1.33\times10^{-2}\)\\
+5.0 & 0.999970 & \(7.88\times10^{-5}\) & \(2.55\times10^{-3}\)\\
+5.5 & 0.9999994 & \(1.40\times10^{-6}\) & \(3.39\times10^{-4}\)\\
+6.0 & 0.999999993 & \(1.84\times10^{-8}\) & \(3.46\times10^{-5}\)\\
+8.0 & 1.000000000 & \(7.11\times10^{-15}\) & \(1.97\times10^{-10}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figpendiente{Migrar la figura original de error frente al tamaño del dominio.}{Disminución del error al ampliar el dominio espacial.}
+
+\subsubsection{Rotación en el espacio de fases}
+
+Se empleó un estado coherente con
+\begin{equation}
+    \langle x\rangle_0=1.5,
+    \qquad
+    \langle p\rangle_0=0.7.
+\end{equation}
+Para \(\omega=1\), la evolución analítica esperada es
+\begin{align}
+    \langle x\rangle &= x_0\cos t+p_0\sin t,\\
+    \langle p\rangle &= p_0\cos t-x_0\sin t.
+\end{align}
+
+El error cuadrático medio obtenido en Fase 2 fue \(1.21\times10^{-3}\) para \(\langle x\rangle\) y \(1.09\times10^{-3}\) para \(\langle p\rangle\).
+
+\figpendiente{Migrar la trayectoria original del estado coherente en el espacio de fases.}{Trayectoria de los valores esperados en el espacio de fases.}
+
+\subsubsection{Equivalencia para distintos órdenes fraccionales}
+
+Para
+\begin{equation}
+    \frac{\psi_0+\psi_3+\psi_7}{\sqrt3}
+\end{equation}
+se evaluaron nueve tiempos entre \(t=\pi/6\) y \(t=5\pi/6\), con \(L=6\) y \(N=256\). La fidelidad mínima fue
+\begin{equation}
+    \mathcal F_{\min}=0.9999999932,
+\end{equation}
+y el máximo error de norma fue
+\begin{equation}
+    1.91\times10^{-8}.
+\end{equation}
+
+\figpendiente{Migrar la figura original de errores para distintos órdenes fraccionales.}{Errores de fidelidad y normalización para diferentes valores del parámetro fraccional.}
+
+\subsection{Resultados nuevos de la Fase 3}
+
+\subsubsection{Oscilador armónico cuántico 2D}
 \textit{Pendiente de simulación y análisis.}
 
-\subsection{Oscilador armónico cuántico 3D}
-
+\subsubsection{Oscilador armónico cuántico 3D}
 \textit{Pendiente de simulación y análisis.}
 
-\subsection{Tercer sistema cuadrático}
-
+\subsubsection{Tercer sistema cuadrático}
 \textit{Pendiente de selección definitiva, derivación y simulación.}
 
-\subsection{Pozo infinito unidimensional}
-
+\subsubsection{Pozo infinito unidimensional}
 \textit{Pendiente de simulación y comparación cuantitativa con FrFT ordinaria.}
 
-\subsection{Segundo contraejemplo}
-
+\subsubsection{Segundo contraejemplo}
 \textit{Pendiente de selección definitiva y simulación.}
 
-\subsection{Comparación global}
+\subsection{Clasificación comparativa}
 
-La tabla final clasificará cada sistema según:
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Clasificación prevista de los sistemas estudiados.}
 \begin{tabular}{llll}
 \toprule
-Sistema & Correspondencia FrFT & Evidencia & Observación física\\
+Sistema & Correspondencia & Evidencia & Característica\\
 \midrule
-Oscilador 1D & Exacta & Pendiente de migración & Hamiltoniano cuadrático\\
+Oscilador 1D & Exacta & Fase 2 & Espectro lineal / cuadrático\\
 Oscilador 2D & Por verificar & Pendiente & Separable\\
 Oscilador 3D & Por verificar & Pendiente & Separable\\
 Sistema cuadrático III & Por verificar & Pendiente & Por determinar\\
@@ -40,4 +157,4 @@ Pozo infinito 1D & No exacta & Pendiente & \(E_n\propto n^2\)\\
 Contraejemplo II & Por verificar & Pendiente & Por determinar\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
