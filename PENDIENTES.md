@@ -7,9 +7,7 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 - [x] Elaborar el Plan de Trabajo de Investigación Formativa.
 - [x] Definir problema, objetivos, antecedentes, estado del arte, marco teórico, metodología y cronograma.
 
-## Fase 2 — En desarrollo
-
-### Versión base completada
+## Fase 2 — Entregable base registrado
 
 - [x] Simulación del oscilador armónico cuántico 1D.
 - [x] Cálculo numérico del espectro de energías.
@@ -19,9 +17,13 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 - [x] Comparación mediante fidelidad, norma y error de densidad.
 - [x] Análisis del efecto del tamaño del dominio espacial.
 - [x] Simulación de un estado coherente y rotación en el espacio de fases.
-- [x] Elaborar una primera versión del Trabajo de Investigación Formativa 2da Fase.
+- [x] Elaborar el **Trabajo de Investigación Formativa 2da Fase**.
 
-### Ampliación pendiente: casos donde la FrFT funciona
+> La versión de la Fase 2 se conserva sin sobrescribir como registro del entregable presentado. Sus mejoras y ampliaciones continúan en la Fase 3.
+
+## Fase 3 — Mejoras y ampliación del documento de Fase 2
+
+### Casos donde la FrFT funciona
 
 - [ ] Añadir tres sistemas cuánticos adicionales donde la estructura FrFT siga funcionando.
 - [ ] Incluir el oscilador armónico cuántico 2D.
@@ -32,7 +34,7 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 - [ ] Calcular fidelidad, norma y error de densidad.
 - [ ] Generar figuras y tablas comparativas.
 
-### Ampliación pendiente: casos donde la FrFT deja de funcionar
+### Casos donde la FrFT deja de funcionar
 
 - [ ] Analizar el pozo infinito 1D como primer contraejemplo.
 - [ ] Seleccionar un segundo sistema básico de Mecánica Cuántica I.
@@ -40,7 +42,7 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 - [ ] Comparar contra una FrFT ordinaria.
 - [ ] Medir cuantitativamente la pérdida de fidelidad.
 
-### Explicación física pendiente
+### Explicación física y matemática
 
 - [ ] Comparar `E_n ∝ n` del oscilador con espectros no lineales como `E_n ∝ n²` del pozo infinito.
 - [ ] Explicar por qué la FrFT introduce fases lineales en el índice de la base de Hermite.
@@ -48,17 +50,13 @@ El proyecto está dividido en **tres fases**. Este archivo registra los pendient
 - [ ] Separar fallos físicos de la correspondencia y errores numéricos.
 - [ ] Crear una tabla final: exacta / separable / aproximada / no aplicable.
 
-### Entregable de la Fase 2
+### Mejoras del documento proveniente de la Fase 2
 
-- [ ] Integrar las cinco nuevas simulaciones al informe.
-- [ ] Actualizar resultados, discusión y conclusiones.
-- [ ] Generar la versión final del **Trabajo de Investigación Formativa 2da Fase**.
+- [ ] Integrar las cinco nuevas simulaciones al documento base.
+- [ ] Actualizar y ampliar resultados.
+- [ ] Fortalecer la discusión física y matemática.
+- [ ] Actualizar las conclusiones.
+- [ ] Revisar notación, ecuaciones, referencias y figuras.
+- [ ] Generar la versión ampliada correspondiente al entregable independiente de la Fase 3.
 
-## Fase 3 — No iniciada
-
-- [ ] Registrar el entregable exacto indicado por el docente.
-- [ ] Crear el plan específico de trabajo de la Fase 3.
-- [ ] Desarrollar las actividades de la Fase 3.
-- [ ] Preparar su entregable independiente.
-
-> No se definirá el contenido de la Fase 3 hasta contar con la indicación exacta del docente.
+La descripción detallada de esta continuidad está en `fase-3/README.md`.
