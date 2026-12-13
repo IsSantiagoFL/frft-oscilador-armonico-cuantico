@@ -1,0 +1,144 @@
+% Versión artículo (2 columnas, máx. 4 páginas) del informe final.
+% Las cifras provienen de ../informe/tablas (generadas desde fase-2/resultados).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,provide=*]{babel}
+\addto\captionsspanish{\renewcommand\tablename{Cuadro}\renewcommand\figurename{Figura}\renewcommand\refname{Referencias}}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[top=1.6cm,bottom=1.8cm,left=1.6cm,right=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage[font=footnotesize,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\small\bfseries\itshape}{\thesubsection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\textfloatsep}{8pt}\setlength{\floatsep}{6pt}
+\graphicspath{{../../../fase-2/resultados/}}
+\newcommand{\FrFT}{\mathcal{F}}
+\makeatletter
+\newcommand{\tabla}[1]{\@@input ../informe/tablas/#1.tex }
+\makeatother
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+\includegraphics[height=1.5cm]{escudo_unsa.png}\\[2pt]
+{\footnotesize Universidad Nacional de San Agustín de Arequipa · Facultad de Ciencias Naturales y Formales · Escuela Profesional de Física\\ Curso: Mecánica Cuántica I · Trabajo de Investigación Formativa}\\[8pt]
+{\LARGE\bfseries Análisis de la relación entre la Transformada Fraccional\\[2pt] de Fourier y la dinámica del oscilador armónico cuántico}\\[8pt]
+{\small Abraham Joel Choquehuanca Turpo, Santiago Ismael Flores Chávez, Fabiana Alejandra Medina Medina,\\ Carlos Salazar Coaguila, Daniel Steve Solórzano Ari}\\[2pt]
+{\footnotesize Docente: Wilmer Alexe Sucasaire Mamani \quad·\quad Arequipa, Perú, noviembre de 2026}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Resumen.} Se estudia mediante simulaciones numéricas la relación entre la Transformada Fraccional de Fourier (FrFT) y la evolución temporal de sistemas cuánticos. En el oscilador armónico unidimensional se verifica la identidad $e^{-itH}=e^{-it/2}\FrFT_t$ durante un período completo con $1-F<10^{-15}$, y se muestra que la FrFT rota rígidamente la función de Wigner. Se analizan después tres sistemas en los que la correspondencia sigue siendo exacta (osciladores 2D y 3D, y oscilador en un campo uniforme) y dos en los que falla (pozo infinito y oscilador anarmónico). En el pozo, incluso la mejor FrFT posible baja a $F=0{,}17$; en el anarmónico la pérdida es gradual, $1-F\propto\lambda^2$. Todo se explica por un criterio único: la FrFT aplica fases lineales en la base de Hermite, de modo que solo propaga exactamente los sistemas de espectro equiespaciado, es decir, los Hamiltonianos cuadráticos confinantes. Además, se separan los errores numéricos de los efectos físicos.
+
+\textbf{Palabras clave:} transformada fraccional de Fourier, oscilador armónico, propagador, función de Wigner.
+\end{quote}
+\vspace{4pt}
+}]
+
+\section{Introducción}
+La FrFT generaliza la transformada de Fourier a un orden continuo $\alpha$. Namias~\cite{namias} mostró que su núcleo coincide con el propagador del oscilador armónico (núcleo de Mehler). Desde entonces se usa ampliamente en óptica y en procesamiento de señales, donde se interpreta como una rotación del espacio de fases~\cite{ozaktas_libro,almeida}. En este trabajo nos planteamos tres preguntas: (i)~con qué precisión se verifica numéricamente esa equivalencia en el oscilador; (ii)~en qué otros sistemas la FrFT, o una versión adaptada de ella, sigue siendo el propagador exacto; y (iii)~dónde y por qué deja de serlo. Para responderlas se hicieron nueve experimentos, todos ellos simulaciones numéricas.
+
+\section{Marco teórico}
+Con $\hbar=m=1$, el oscilador de frecuencia $\omega$ es $H=\omega(\hat N+\tfrac12)$, con autofunciones de Hermite $\varphi_n$. La FrFT se define por
+\begin{equation}\label{eq:def}
+\FrFT_\alpha\varphi_n=e^{-in\alpha}\varphi_n \;\Longleftrightarrow\; \FrFT_\alpha=e^{-i\alpha\hat N},
+\end{equation}
+y su núcleo es
+\begin{equation}\label{eq:nucleo}
+K_\alpha(x,x')=\sqrt{\tfrac{1-i\cot\alpha}{2\pi}}\,e^{\frac i2\left[(x^2+x'^2)\cot\alpha-2xx'\csc\alpha\right]}.
+\end{equation}
+Por lo tanto,
+\begin{equation}\label{eq:U}
+U(t)=e^{-itH}=e^{-i\omega t/2}\,\FrFT_{\omega t}:
+\end{equation}
+la evolución \emph{es} una FrFT de ángulo $\alpha=\omega t$. Como $\FrFT_\alpha^\dagger x\FrFT_\alpha=x\cos\alpha+p\sin\alpha$, la FrFT rota el espacio de fases, y con él la función de Wigner. La propiedad decisiva es que la fase de $\varphi_n$ es \emph{lineal} en $n$. Si $H$ es cuadrático, su flujo clásico es lineal y el propagador es una transformación canónica lineal (LCT)~\cite{moshinsky}; la FrFT es el caso de una rotación, es decir, de un Hamiltoniano elíptico. Los sistemas de contraste tienen espectros no lineales. En el pozo infinito de ancho $W$, $E_n=n^2\pi^2/2W^2$, con reavivamiento exacto en $T_{\rm rev}=4W^2/\pi$~\cite{robinett}. En el oscilador anarmónico, $H=\tfrac12p^2+\tfrac12x^2+\lambda x^4$ y $E_n\simeq n+\tfrac12+\tfrac{3\lambda}4(2n^2+2n+1)$.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.9\textwidth]{exp08_pozo_infinito/pozo_infinito.png}
+\caption{Pozo infinito: espectro cuadrático frente al lineal, fidelidad de la FrFT ajustada y de la óptima, y autocorrelación con reavivamiento en $T_{\rm rev}$.}\label{fig:pozo}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.9\textwidth]{exp09_oscilador_anarmonico/oscilador_anarmonico.png}
+\caption{Oscilador anarmónico: espaciamientos $E_{n+1}-E_n$, fidelidad frente al tiempo y ley de escala $1-F\propto\lambda^2$.}\label{fig:anarm}
+\end{figure*}
+
+\section{Método}
+Se usó una malla de $N$ puntos interiores en $(-L,L)$, con condición de Dirichlet y laplaciano de tres puntos; en 2D y 3D, $H$ se construyó como suma de Kronecker. La evolución del $H$ discretizado (``Schrödinger numérico'') se calculó exactamente, de modo que su único error es el de discretización:
+\begin{equation}\label{eq:errFD}
+\delta E_n=-\tfrac{dx^2}{32}(2n^2+2n+1).
+\end{equation}
+Las referencias exactas son independientes de la malla: expansión espectral analítica en los osciladores y en el pozo, y mecánica matricial con 260 niveles en el anarmónico. La FrFT se evaluó por cuadratura de~\eqref{eq:nucleo}. Para evitar el submuestreo del factor $e^{ix^2\cot\alpha/2}$ cerca de $\alpha=k\pi$, el ángulo se descompuso como $\alpha=q\pi/2+\gamma$, con $\gamma\in[\pi/4,3\pi/4)$~\cite{ozaktas96}. Los estados se compararon mediante la fidelidad $F=|\langle\psi_a|\psi_b\rangle|^2$, la norma, el error de densidad y el error $L^2$; este último es sensible a la fase global. En los contraejemplos se buscó la \emph{mejor} FrFT posible, optimizando $\omega$ y $\alpha$ en cada instante.
+
+\section{Resultados}
+\subsection{Oscilador unidimensional}
+El espectro converge con orden $2{,}00$--$2{,}01$ y coincide con~\eqref{eq:errFD} con una desviación relativa menor que $6\times10^{-4}$. El dominio debe superar al punto de retorno clásico $\sqrt{2n+1}$ en unas tres unidades (figura~\ref{fig:conv}). Para tres estados propagados durante $t\in[0,2\pi]$, la FrFT coincide con la evolución exacta con $1-F\le7\times10^{-16}$ y error $L^2\le1{,}2\times10^{-9}$, lo que confirma también la fase $e^{-it/2}$. El Schrödinger numérico, en cambio, llega a $1-F=2{,}5\times10^{-5}$. Si se usa un único núcleo, la cuadratura falla dentro de $|\alpha-\pi|<0{,}079$ ($F_{\min}=0{,}10$): es un error de muestreo que la descomposición del ángulo elimina. Para una superposición de dos estados coherentes, la función de Wigner, con franjas negativas incluidas ($W_{\min}=-0{,}31$), rota rígidamente con un error relativo de $7\times10^{-5}$ (figura~\ref{fig:wigner}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{exp02_espectro_convergencia/convergencia_y_dominio.png}
+\caption{Izquierda: error de los niveles frente a $dx$; los puntos son numéricos y las líneas, la ecuación~\eqref{eq:errFD}. Derecha: efecto del semiancho del dominio $L$.}\label{fig:conv}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{exp04_estado_coherente_espacio_fases/wigner_rotacion.png}
+\caption{Función de Wigner de una superposición de dos estados coherentes en $\alpha=t=0,\pi/4,\pi/2,3\pi/4$: rotación rígida.}\label{fig:wigner}
+\end{figure}
+
+\subsection{Sistemas donde la FrFT funciona}
+\textbf{Oscilador 2D.} Como $[H_x,H_y]=0$, $U=e^{-i(\omega_x+\omega_y)t/2}\FrFT^{(\omega_x)}_{\omega_xt}\otimes\FrFT^{(\omega_y)}_{\omega_yt}$. En los casos isótropo, anisótropo ($\omega_y=2$) e inconmensurable ($\omega_y=\sqrt2$), la FrFT separable es exacta ($1-F\le6\times10^{-15}$). Basta con que cada eje tenga espectro lineal (figura~\ref{fig:2d}).
+
+\textbf{Oscilador 3D isótropo.} Aquí $U=e^{-3it/2}\FrFT_t^{\otimes3}$, con degeneraciones $1,3,6,10$ y $1-F\le3\times10^{-14}$. La malla rompe ligeramente la degeneración ($0{,}027$), porque~\eqref{eq:errFD} no es lineal en $n$: es un efecto numérico.
+
+\textbf{Campo uniforme.} $H=\tfrac12p^2+\tfrac12(x-f)^2-\tfrac{f^2}2$, de modo que $U=e^{if^2t/2}e^{-it/2}T_f\FrFT_tT_f^{-1}$: una FrFT centrada en $x=f$. Esta es exacta ($1-F\le7\times10^{-16}$) y cumple Ehrenfest, $\langle x\rangle=f(1-\cos t)$. La FrFT ordinaria falla según la ley exacta $F=e^{-f^2(1-\cos t)}$, que vale $0{,}011$ en $t=\pi$ para $f=1{,}5$ (figura~\ref{fig:campo}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{exp07_oscilador_campo_uniforme/oscilador_campo.png}
+\caption{Oscilador en campo uniforme ($f=1{,}5$): densidades, valores esperados e infidelidades de la FrFT centrada y de la ordinaria.}\label{fig:campo}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{exp05_oscilador_2d/densidades_2d.png}
+\caption{Oscilador 2D: densidad obtenida con la FrFT separable. Arriba, superposición isótropa; abajo, caso anisótropo $\omega_y=2$.}\label{fig:2d}
+\end{figure}
+
+\subsection{Sistemas donde la FrFT falla}
+\textbf{Pozo infinito} ($W=8$). Para una gaussiana en reposo (G1) y otra que rebota (G2), incluso la mejor FrFT, con $\omega$ y $\alpha$ libres, cae por debajo de $F=0{,}99$ en $t\approx1$ y llega a $F=0{,}48$ y $0{,}17$, respectivamente. El control numérico se mantiene por encima de $0{,}99996$. El reavivamiento en $T_{\rm rev}=81{,}5$ es exacto ($1-2\times10^{-15}$), mientras que la FrFT tiene un patrón de recurrencias distinto (figura~\ref{fig:pozo}).
+
+\textbf{Oscilador anarmónico.} La referencia reproduce el valor tabulado $E_0(\lambda=0{,}1)=0{,}559146327$~\cite{hioe}. Para un estado coherente con $x_0=1{,}5$, la mejor FrFT pierde $1-F=7\times10^{-4}$ con $\lambda=10^{-3}$ y $0{,}53$ con $\lambda=0{,}1$. La pendiente log--log es $1{,}95$, es decir, $1-F\propto\lambda^2$ (figura~\ref{fig:anarm}).
+
+\section{Discusión}
+Como~\eqref{eq:def} aplica fases lineales en $n$, $U(t)$ es una FrFT ordinaria, salvo reescalado, traslación o producto tensorial, solo si (i)~el espectro es equiespaciado y (ii)~los autoestados son funciones de Hermite. Por la correspondencia semiclásica $E_{n+1}-E_n\approx\hbar\omega_{\rm cl}(E)$, la condición (i) equivale a que el sistema sea \emph{isócrono}: solo entonces el flujo del espacio de fases es una rotación rígida. Los osciladores lo son: un término lineal solo traslada el centro de rotación y la anisotropía solo cambia el ángulo de cada eje. En el pozo, la reflexión en las paredes invierte $p$ bruscamente y el período $2W/v$ depende de la energía, así que la falla es de orden 1. En el anarmónico, $\omega(A)\approx1+\tfrac32\lambda A^2$ hace que la función de Wigner se enrolle en espiral; como $F(\lambda)$ es máxima en $\lambda=0$, la pérdida empieza a segundo orden, $\propto\lambda^2$, y la FrFT es una aproximación controlada. Los errores numéricos (discretización $\sim dx^2$, truncamiento del dominio, muestreo del núcleo cerca de $k\pi$) se acotaron por separado y quedan varios órdenes por debajo de los efectos físicos (cuadro~\ref{tab:clasif}).
+
+\begin{table}[!t]\centering\scriptsize
+\caption{Clasificación de los sistemas estudiados: máxima infidelidad de la FrFT (o de la mejor FrFT) y del control numérico.}\label{tab:clasif}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}cc}\toprule
+Sistema & Categoría & FrFT & Control\\\midrule
+\tabla{t10_clasificacion}
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+La FrFT es el propagador exacto del oscilador armónico, y rota rígidamente el espacio de fases con precisión de máquina. Adaptada mediante un producto tensorial o una traslación, sigue siendo exacta en los osciladores 2D y 3D y en presencia de un campo uniforme. Falla por completo en el pozo infinito y de forma gradual, $\propto\lambda^2$, en el oscilador anarmónico. El criterio común es el espectro equiespaciado, equivalente al isocronismo clásico: la FrFT propaga exactamente los Hamiltonianos cuadráticos confinantes y solo aproxima a sus perturbaciones pequeñas.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{namias} V.~Namias, \emph{IMA J. Appl. Math.} \textbf{25}, 241 (1980).
+\bibitem{almeida} L.~B.~Almeida, \emph{IEEE Trans. Signal Process.} \textbf{42}, 3084 (1994).
+\bibitem{ozaktas96} H.~M.~Ozaktas, O.~Arikan, M.~A.~Kutay y G.~Bozdağı, \emph{IEEE Trans. Signal Process.} \textbf{44}, 2141 (1996).
+\bibitem{ozaktas_libro} H.~M.~Ozaktas, Z.~Zalevsky y M.~A.~Kutay, \emph{The Fractional Fourier Transform}, Wiley (2001).
+\bibitem{moshinsky} M.~Moshinsky y C.~Quesne, \emph{J. Math. Phys.} \textbf{12}, 1772 (1971).
+\bibitem{hioe} F.~T.~Hioe y E.~W.~Montroll, \emph{J. Math. Phys.} \textbf{16}, 1945 (1975).
+\bibitem{robinett} R.~W.~Robinett, \emph{Phys. Rep.} \textbf{392}, 1 (2004).
+\end{thebibliography}
+
+\end{document}
