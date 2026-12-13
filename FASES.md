@@ -1,6 +1,6 @@
 # Estructura del proyecto por fases
 
-El proyecto de **Investigación Formativa de Mecánica Cuántica I** está organizado en **tres fases**. Cada fase tiene un objetivo académico propio y un entregable independiente, pero las tres pertenecen al mismo proyecto científico.
+El proyecto de **Investigación Formativa de Mecánica Cuántica I** está organizado en **tres fases**. Cada fase tiene un objetivo académico propio y un entregable independiente.
 
 ## Fase 1 — Plan de trabajo de Investigación Formativa
 
@@ -11,18 +11,28 @@ El proyecto de **Investigación Formativa de Mecánica Cuántica I** está organ
 **Entregable principal:**
 - Plan de Trabajo de Investigación Formativa.
 
+**Contenido asociado:**
+- planteamiento del problema;
+- justificación;
+- objetivo general y objetivos específicos;
+- antecedentes y estado del arte;
+- marco teórico;
+- metodología;
+- cronograma;
+- bibliografía científica.
+
 ---
 
 ## Fase 2 — Resultados experimentales computacionales y simulaciones
 
-**Estado:** entregable base registrado.
+**Estado:** en desarrollo.
 
-**Objetivo de la fase:** presentar los primeros resultados obtenidos mediante experimentos computacionales y simulaciones numéricas del problema estudiado.
+**Objetivo de la fase:** presentar los resultados obtenidos mediante experimentos computacionales y simulaciones numéricas del problema estudiado.
 
 **Entregable principal:**
 - **Trabajo de Investigación Formativa 2da Fase**.
 
-**Contenido de la versión base:**
+**Versión actual:**
 - oscilador armónico cuántico 1D;
 - espectro numérico y análisis de convergencia;
 - evolución temporal mediante Schrödinger;
@@ -31,32 +41,30 @@ El proyecto de **Investigación Formativa de Mecánica Cuántica I** está organ
 - análisis del dominio espacial;
 - estado coherente y rotación en espacio de fases.
 
-La versión entregada en esta fase se conserva como registro histórico y no debe sobrescribirse.
+**Pendiente dentro de esta fase:**
+- añadir tres sistemas cuánticos adicionales donde la relación con la FrFT funcione;
+- añadir dos sistemas donde deje de funcionar como propagador exacto;
+- explicar física y matemáticamente por qué ocurre esa diferencia;
+- integrar las nuevas simulaciones, tablas y figuras;
+- generar la versión final del entregable de la Fase 2.
 
 ---
 
-## Fase 3 — Ampliación y mejora del trabajo de la Fase 2
+## Fase 3 — Entregable final
 
-**Estado:** pendiente de desarrollo.
+**Estado:** no iniciada.
 
-**Objetivo de la fase:** ampliar y consolidar científicamente el trabajo presentado en la Fase 2, incorporando sistemas adicionales, contraejemplos, nuevas simulaciones y una explicación más completa del alcance y los límites de la correspondencia entre la FrFT y la evolución cuántica.
+La tercera fase forma parte obligatoria del proyecto de Investigación Formativa.
 
-### Trabajo previsto
+**Entregable:** pendiente de registrar con precisión cuando se disponga de la indicación exacta del docente.
 
-- añadir tres sistemas cuánticos adicionales donde la relación con la FrFT funcione;
-- añadir dos sistemas donde la FrFT deje de funcionar como propagador exacto;
-- explicar física y matemáticamente por qué ocurre esa diferencia;
-- ampliar resultados, discusión y conclusiones;
-- revisar notación, ecuaciones, referencias, figuras y consistencia global;
-- generar un entregable independiente de Fase 3 construido a partir de la versión ampliada del trabajo previo.
-
-La lista operativa completa está en `fase-3/README.md` y `PENDIENTES.md`.
+No se asumirá ni inventará el contenido del tercer entregable. Cuando se conozca, deberá registrarse aquí antes de comenzar el trabajo correspondiente.
 
 ---
 
 ## Regla de organización
 
-Todo archivo nuevo deberá identificarse con la fase a la que pertenece.
+Todo archivo nuevo deberá identificarse con la fase a la que pertenece. La estructura prevista del repositorio será:
 
 ```text
 fase-1/
@@ -66,12 +74,12 @@ fase-1/
 fase-2/
     README.md
     entregables/
+    simulaciones/
+    resultados/
 
 fase-3/
     README.md
     entregables/
-    simulaciones/
-    resultados/
 ```
 
-Los archivos generales utilizados por más de una fase pueden permanecer en la raíz del repositorio. La Fase 2 debe conservarse como versión histórica; las modificaciones posteriores se registran bajo Fase 3.
+Los archivos generales que sean utilizados por más de una fase pueden permanecer en la raíz del repositorio.
