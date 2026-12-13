@@ -1,0 +1,33 @@
+01 & Resultados guardados reproducidos (máx. diferencia) & $2{,}17\times10^{-13}$ & $\le$ $1\times10^{-10}$ & sí \\
+01 & Núcleo original: $F_\alpha\varphi_n=e^{-in\alpha}\varphi_n$ (máx. error) & $1{,}77\times10^{-11}$ & $\le$ $1\times10^{-6}$ & sí \\
+02 & Orden de convergencia mínimo (esperado 2) & $2{,}0009$ & $\ge$ $1{,}95$ & sí \\
+02 & Error FD $=dx^2(2n^2+2n+1)/32$ (desv. relativa, $N=512$) & $5{,}82\times10^{-4}$ & $\le$ $0{,}01$ & sí \\
+03 & FrFT = evolución exacta en un período ($1-F$ máx.) & $6{,}66\times10^{-16}$ & $\le$ $1\times10^{-10}$ & sí \\
+03 & Fase global $e^{-it/2}$ correcta (error L2 máx.) & $1{,}23\times10^{-9}$ & $\le$ $1\times10^{-6}$ & sí \\
+03 & Núcleo descompuesto estable cerca de $\pi$ (F mín.) & $1$ & $\ge$ $1$ & sí \\
+04 & Centroide sigue la órbita clásica (desv. máx.) & $1{,}78\times10^{-15}$ & $\le$ $1\times10^{-8}$ & sí \\
+04 & Sin dispersión: $\sigma$ = $1/\sqrt2$ (desv. máx.) & $8{,}38\times10^{-14}$ & $\le$ $1\times10^{-8}$ & sí \\
+04 & W(t) = W(0) rotada (error relativo máx., incluye interpolación) & $6{,}64\times10^{-5}$ & $\le$ $0{,}001$ & sí \\
+04 & Normalización: integral de W = 1 (desv.) & $0{,}001344$ & $\le$ $0{,}005$ & sí \\
+05 & 2D: FrFT separable = exacta ($1-F$ máx., todos los casos) & $6{,}00\times10^{-15}$ & $\le$ $1\times10^{-10}$ & sí \\
+05 & 2D: fase global $e^{-i(\omega_x+\omega_y)t/2}$ (error L2 máx.) & $7{,}82\times10^{-8}$ & $\le$ $1\times10^{-6}$ & sí \\
+05 & 2D: control numérico, Schrödinger FD cercano a la exacta ($1-F$ máx.) & $0{,}02414$ & $\le$ $0{,}05$ & sí \\
+06 & 3D: H de la malla = suma de Kronecker (eigsh vs sumas 1D) & $2{,}71\times10^{-14}$ & $\le$ $1\times10^{-8}$ & sí \\
+06 & 3D: niveles agrupados con degeneración 1, 3, 6, 10 (n.º de discrepancias) & $0$ & $\le$ $0$ & sí \\
+06 & 3D: FrFT separable = exacta ($1-F$ máx.) & $3{,}10\times10^{-14}$ & $\le$ $1\times10^{-10}$ & sí \\
+06 & 3D: fase global $e^{-3it/2}$ (error L2 máx.) & $1{,}33\times10^{-7}$ & $\le$ $1\times10^{-6}$ & sí \\
+06 & 3D: control numérico, Schrödinger FD ($1-F$ máx.) & $0{,}03556$ & $\le$ $0{,}05$ & sí \\
+07 & Campo: FrFT centrada = exacta ($1-F$ máx.) & $6{,}66\times10^{-16}$ & $\le$ $1\times10^{-10}$ & sí \\
+07 & Campo: fase $e^{if^2t/2-it/2}$ (error L2 máx.) & $2{,}96\times10^{-9}$ & $\le$ $1\times10^{-6}$ & sí \\
+07 & Campo: Ehrenfest (desv. máx.) & $4{,}13\times10^{-13}$ & $\le$ $1\times10^{-8}$ & sí \\
+07 & Campo: FrFT ordinaria sigue $1-e^{-f^2(1-\cos t)}$ (desv. máx.) & $4{,}44\times10^{-16}$ & $\le$ $1\times10^{-8}$ & sí \\
+08 & Pozo: FrFT espectral = FrFT por núcleo (dif. de fidelidad) & $6{,}04\times10^{-12}$ & $\le$ $1\times10^{-8}$ & sí \\
+08 & Pozo: control numérico FD (F mín.) & $1$ & $\ge$ $1$ & sí \\
+08 & Pozo: incluso la mejor FrFT ($\omega$, $\alpha$ libres) pierde fidelidad (F mín.) & $0{,}4754$ & $\le$ $0{,}9$ & sí \\
+08 & Pozo: reavivamiento exacto en T\_rev (autocorrelación) & $1$ & $\ge$ $1$ & sí \\
+09 & Anarmónico: referencia convergida en la base (160 vs 260 niveles) & $1{,}27\times10^{-12}$ & $\le$ $1\times10^{-9}$ & sí \\
+09 & Anarmónico: E\_0($\lambda$=0.1) = 0.559146327 (literatura) & $1{,}84\times10^{-10}$ & $\le$ $1\times10^{-8}$ & sí \\
+09 & Anarmónico $\lambda$=0: FrFT ordinaria exacta ($1-F$ máx.) & $8{,}88\times10^{-16}$ & $\le$ $1\times10^{-10}$ & sí \\
+09 & Anarmónico: $1-F$ $\propto$ $\lambda$$^2$ con la mejor FrFT ($|$pendiente - 2$|$) & $0{,}0453$ & $\le$ $0{,}1$ & sí \\
+09 & Anarmónico $\lambda$=0.1: incluso la mejor FrFT falla ($1-F$ máx.) & $0{,}5318$ & $\ge$ $0{,}05$ & sí \\
+09 & Espectro: corrección perturbativa de 1er orden (error relativo, $\lambda$ $\le$ 0.001) & $0{,}01547$ & $\le$ $0{,}05$ & sí \\

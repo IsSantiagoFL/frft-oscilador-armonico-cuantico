@@ -1,0 +1,317 @@
+{
+  "entorno": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "sistema": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+  },
+  "experimentos": {
+    "01": {
+      "modulo": "exp01_verificacion_base",
+      "titulo": "Verificación de la versión base",
+      "segundos": 1.3,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Resultados guardados reproducidos (máx. diferencia)",
+          "valor": 2.1671553440683056e-13,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Núcleo original: F_a phi_n = e^{-ina} phi_n (máx. error)",
+          "valor": 1.7661484587385458e-11,
+          "umbral": 1e-06,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "02": {
+      "modulo": "exp02_espectro_convergencia",
+      "titulo": "Espectro 1D: convergencia y dominio",
+      "segundos": 0.4,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Orden de convergencia mínimo (esperado 2)",
+          "valor": 2.0009143645388536,
+          "umbral": 1.95,
+          "tipo": ">=",
+          "cumple": true
+        },
+        {
+          "criterio": "Error FD = predicción dx²(2n²+2n+1)/32 (desv. relativa, N=512)",
+          "valor": 0.0005816156507756354,
+          "umbral": 0.01,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "03": {
+      "modulo": "exp03_propagacion_superposiciones",
+      "titulo": "Propagación 1D: Schrödinger vs FrFT",
+      "segundos": 3.3,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "FrFT = evolución exacta en un período (1 - F máx.)",
+          "valor": 6.661338147750939e-16,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Fase global exp(-it/2) correcta (error L2 máx.)",
+          "valor": 1.2274604760561243e-09,
+          "umbral": 1e-06,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Núcleo descompuesto estable cerca de π (F mín.)",
+          "valor": 0.9999999999999996,
+          "umbral": 0.9999999999,
+          "tipo": ">=",
+          "cumple": true
+        }
+      ]
+    },
+    "04": {
+      "modulo": "exp04_estado_coherente_espacio_fases",
+      "titulo": "Estado coherente y Wigner",
+      "segundos": 0.8,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Centroide sigue la órbita clásica (desv. máx.)",
+          "valor": 1.7763568394002505e-15,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Sin dispersión: sigma = 1/sqrt2 (desv. máx.)",
+          "valor": 8.382183835919932e-14,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "W(t) = W(0) rotada (error relativo máx., incluye interpolación)",
+          "valor": 6.636216601366107e-05,
+          "umbral": 0.001,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Normalización: integral de W = 1 (desv.)",
+          "valor": 0.0013435327969908428,
+          "umbral": 0.005,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "05": {
+      "modulo": "exp05_oscilador_2d",
+      "titulo": "Oscilador 2D",
+      "segundos": 2.6,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "2D: FrFT separable = exacta (1 - F máx., todos los casos)",
+          "valor": 5.995204332975845e-15,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "2D: fase global exp(-i(wx+wy)t/2) (error L2 máx.)",
+          "valor": 7.822395194900663e-08,
+          "umbral": 1e-06,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "2D: control numérico, Schrödinger FD cercano a la exacta (1 - F máx.)",
+          "valor": 0.024140465463628136,
+          "umbral": 0.05,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "06": {
+      "modulo": "exp06_oscilador_3d",
+      "titulo": "Oscilador 3D",
+      "segundos": 18.4,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "3D: H de la malla = suma de Kronecker (eigsh vs sumas 1D)",
+          "valor": 2.708944180085382e-14,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "3D: niveles agrupados con degeneración 1, 3, 6, 10 (n.º de discrepancias)",
+          "valor": 0.0,
+          "umbral": 0.0,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "3D: FrFT separable = exacta (1 - F máx.)",
+          "valor": 3.097522238704187e-14,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "3D: fase global exp(-3it/2) (error L2 máx.)",
+          "valor": 1.3335998693252914e-07,
+          "umbral": 1e-06,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "3D: control numérico, Schrödinger FD (1 - F máx.)",
+          "valor": 0.035555158624267946,
+          "umbral": 0.05,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "07": {
+      "modulo": "exp07_oscilador_campo_uniforme",
+      "titulo": "Oscilador en campo uniforme",
+      "segundos": 1.7,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Campo: FrFT centrada = exacta (1 - F máx.)",
+          "valor": 6.661338147750939e-16,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Campo: fase exp(i f²t/2 - i t/2) (error L2 máx.)",
+          "valor": 2.9608568416700454e-09,
+          "umbral": 1e-06,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Campo: Ehrenfest (desv. máx.)",
+          "valor": 4.134470543704083e-13,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Campo: FrFT ordinaria sigue 1 - e^{-f²(1-cos t)} (desv. máx.)",
+          "valor": 4.440892098500626e-16,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    },
+    "08": {
+      "modulo": "exp08_pozo_infinito",
+      "titulo": "Pozo infinito",
+      "segundos": 4.5,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Pozo: FrFT espectral = FrFT por núcleo (dif. de fidelidad)",
+          "valor": 6.036393607189439e-12,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Pozo: control numérico FD (F mín.)",
+          "valor": 0.9999592611985332,
+          "umbral": 0.9999,
+          "tipo": ">=",
+          "cumple": true
+        },
+        {
+          "criterio": "Pozo: incluso la mejor FrFT (ω, α libres) pierde fidelidad (F mín.)",
+          "valor": 0.4754248749120325,
+          "umbral": 0.9,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Pozo: reavivamiento exacto en T_rev (autocorrelación)",
+          "valor": 0.999999999999998,
+          "umbral": 0.999999,
+          "tipo": ">=",
+          "cumple": true
+        }
+      ]
+    },
+    "09": {
+      "modulo": "exp09_oscilador_anarmonico",
+      "titulo": "Oscilador anarmónico",
+      "segundos": 57.6,
+      "todos_los_criterios_cumplen": true,
+      "criterios": [
+        {
+          "criterio": "Anarmónico: referencia convergida en la base (160 vs 260 niveles)",
+          "valor": 1.2674306049120787e-12,
+          "umbral": 1e-09,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Anarmónico: E_0(λ=0.1) = 0.559146327 (literatura)",
+          "valor": 1.83519532903631e-10,
+          "umbral": 1e-08,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Anarmónico λ=0: FrFT ordinaria exacta (1 - F máx.)",
+          "valor": 8.881784197001252e-16,
+          "umbral": 1e-10,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Anarmónico: 1 - F ∝ λ² con la mejor FrFT (|pendiente - 2|)",
+          "valor": 0.04530020936347978,
+          "umbral": 0.1,
+          "tipo": "<=",
+          "cumple": true
+        },
+        {
+          "criterio": "Anarmónico λ=0.1: incluso la mejor FrFT falla (1 - F máx.)",
+          "valor": 0.5317858946484529,
+          "umbral": 0.05,
+          "tipo": ">=",
+          "cumple": true
+        },
+        {
+          "criterio": "Espectro: corrección perturbativa de 1er orden (error relativo, λ ≤ 0.001)",
+          "valor": 0.015474808672850136,
+          "umbral": 0.05,
+          "tipo": "<=",
+          "cumple": true
+        }
+      ]
+    }
+  },
+  "segundos_totales": 90.7,
+  "todos_los_criterios_cumplen": true
+}

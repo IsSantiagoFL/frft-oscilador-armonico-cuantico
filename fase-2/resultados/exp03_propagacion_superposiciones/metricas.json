@@ -1,0 +1,91 @@
+{
+  "A_infidelidad_max_frft": 6.661338147750939e-16,
+  "A_infidelidad_max_schrodinger_fd": 2.4532778884700512e-05,
+  "A_error_L2_max_frft_incluye_fase": 1.2274604760561243e-09,
+  "A_desviacion_max_norma_frft": 1.1102230246251565e-15,
+  "A_desviacion_max_norma_fd": 2.4424906541753444e-15,
+  "B_fidelidad_min_directo": 0.10413578838180797,
+  "B_fidelidad_min_descompuesto": 0.9999999999999996,
+  "B_ventana_nyquist_alrededor_de_pi": 0.07925598263856447,
+  "C_tabla": [
+    {
+      "L": 4.0,
+      "N": 266,
+      "fidelidad_min_frft": 0.9188724728544294,
+      "fidelidad_min_schrodinger_fd": 0.6043517103910514,
+      "norma_inicial_fuera_de_dominio": 0.08179007928611726
+    },
+    {
+      "L": 4.5,
+      "N": 299,
+      "fidelidad_min_frft": 0.982453529442142,
+      "fidelidad_min_schrodinger_fd": 0.8686199926867019,
+      "norma_inicial_fuera_de_dominio": 0.017852782986807147
+    },
+    {
+      "L": 5.0,
+      "N": 332,
+      "fidelidad_min_frft": 0.9975725554688469,
+      "fidelidad_min_schrodinger_fd": 0.9770956975453036,
+      "norma_inicial_fuera_de_dominio": 0.0024971308285626215
+    },
+    {
+      "L": 5.5,
+      "N": 366,
+      "fidelidad_min_frft": 0.9997882684783523,
+      "fidelidad_min_schrodinger_fd": 0.9980255468855355,
+      "norma_inicial_fuera_de_dominio": 0.0002202058727537315
+    },
+    {
+      "L": 6.0,
+      "N": 399,
+      "fidelidad_min_frft": 0.9999884627631856,
+      "fidelidad_min_schrodinger_fd": 0.9998506033455006,
+      "norma_inicial_fuera_de_dominio": 1.2120964232531506e-05
+    },
+    {
+      "L": 7.0,
+      "N": 466,
+      "fidelidad_min_frft": 0.9999999918638655,
+      "fidelidad_min_schrodinger_fd": 0.9999269022471818,
+      "norma_inicial_fuera_de_dominio": 8.698323838984834e-09
+    },
+    {
+      "L": 8.0,
+      "N": 532,
+      "fidelidad_min_frft": 0.999999999999177,
+      "fidelidad_min_schrodinger_fd": 0.999926495956261,
+      "norma_inicial_fuera_de_dominio": 8.919531779838508e-13
+    },
+    {
+      "L": 10.0,
+      "N": 666,
+      "fidelidad_min_frft": 0.9999999999999991,
+      "fidelidad_min_schrodinger_fd": 0.9999268265396939,
+      "norma_inicial_fuera_de_dominio": 0.0
+    }
+  ],
+  "criterios": [
+    {
+      "criterio": "FrFT = evolución exacta en un período (1 - F máx.)",
+      "valor": 6.661338147750939e-16,
+      "umbral": 1e-10,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Fase global exp(-it/2) correcta (error L2 máx.)",
+      "valor": 1.2274604760561243e-09,
+      "umbral": 1e-06,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Núcleo descompuesto estable cerca de π (F mín.)",
+      "valor": 0.9999999999999996,
+      "umbral": 0.9999999999,
+      "tipo": ">=",
+      "cumple": true
+    }
+  ]
+}

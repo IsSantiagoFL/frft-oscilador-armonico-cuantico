@@ -1,0 +1,27 @@
+{
+  "recalculado": {
+    "fidelidad_frft": 1.0,
+    "fidelidad_schrodinger_numerico": 0.9999999686799292,
+    "norma_frft": 1.0000000000000002,
+    "norma_fd": 1.0000000000018137
+  },
+  "max_diferencia_guardado_vs_recalculado": 2.1671553440683056e-13,
+  "nucleo_original_max_error_autovalores": 1.7661484587385458e-11,
+  "conclusion": "Los resultados guardados se reproducen; el núcleo FrFT del script original tiene los autovalores exp(-i n alpha) correctos lejos de alpha = k*pi.",
+  "criterios": [
+    {
+      "criterio": "Resultados guardados reproducidos (máx. diferencia)",
+      "valor": 2.1671553440683056e-13,
+      "umbral": 1e-10,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Núcleo original: F_a phi_n = e^{-ina} phi_n (máx. error)",
+      "valor": 1.7661484587385458e-11,
+      "umbral": 1e-06,
+      "tipo": "<=",
+      "cumple": true
+    }
+  ]
+}

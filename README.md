@@ -7,8 +7,8 @@ Proyecto de **Investigación Formativa de Mecánica Cuántica I**, organizado ac
 | Fase | Entregable | Estado |
 |---|---|---|
 | **Fase 1** | Plan de Trabajo de Investigación Formativa | Completada |
-| **Fase 2** | Trabajo de Investigación Formativa 2da Fase: resultados experimentales computacionales y simulaciones | En desarrollo |
-| **Fase 3** | Entregable de la tercera fase | Pendiente de definición exacta por el docente |
+| **Fase 2** | Trabajo de Investigación Formativa 2da Fase: resultados experimentales computacionales y simulaciones | En desarrollo (simulaciones completadas; falta el informe final) |
+| **Fase 3** | Trabajo de Investigación Formativa 3ra Fase: informe extenso en PDF | Informe generado (`fase-3/entregables/informe/informe.pdf`) |
 
 La descripción detallada está en **[FASES.md](FASES.md)**.
 
@@ -18,24 +18,30 @@ Estudiar la relación entre la evolución temporal del oscilador armónico cuán
 
 ## Estado actual de la Fase 2
 
-La versión actual contiene:
+Las simulaciones de la Fase 2 están completadas y verificadas en `fase-2/simulaciones/`:
 
-- cálculo del espectro del oscilador armónico cuántico;
-- análisis de convergencia de los niveles de energía;
-- propagación de superposiciones por Schrödinger y por FrFT;
-- fidelidad, norma y error de densidad;
-- sensibilidad al truncamiento espacial;
-- evolución de un estado coherente en el espacio de fases.
+- verificación de la versión base y análisis de convergencia y del dominio;
+- propagación por Schrödinger y por FrFT durante un período completo;
+- estado coherente y rotación de la función de Wigner;
+- **sistemas donde la FrFT funciona**: osciladores 2D y 3D y oscilador en campo uniforme;
+- **sistemas donde falla**: pozo infinito y oscilador anarmónico;
+- explicación física y matemática y tabla de clasificación en [fase-2/ANALISIS_TEORICO.md](fase-2/ANALISIS_TEORICO.md).
 
-Los pendientes de ampliación están registrados en **[PENDIENTES.md](PENDIENTES.md)**.
+Para replicar todo:
+
+```bash
+pip install -r requirements.txt
+python fase-2/simulaciones/run_all.py
+```
+
+La guía completa está en [fase-2/simulaciones/README.md](fase-2/simulaciones/README.md). Los pendientes, principalmente integrar estos resultados al informe en PDF, están en **[PENDIENTES.md](PENDIENTES.md)**.
 
 ## Estructura
 
 - `fase-1/`: documentación de la primera fase.
-- `fase-2/`: documentación de la segunda fase.
-- `fase-3/`: documentación de la tercera fase.
-- `src/`: simulaciones numéricas actualmente desarrolladas.
-- `resultados/`: resultados numéricos de la versión base.
+- `fase-2/`: segunda fase, con simulaciones (`simulaciones/`), resultados (`resultados/`) y análisis teórico.
+- `fase-3/`: tercera fase; informe extenso en PDF y su fuente LaTeX (`entregables/informe/`).
+- `src/` y `resultados/`: versión base original (se conservan sin cambios; el experimento 01 verifica que se reproducen).
 
 ## Convenciones
 

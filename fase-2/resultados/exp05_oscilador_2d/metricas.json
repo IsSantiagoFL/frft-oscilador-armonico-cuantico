@@ -1,0 +1,75 @@
+{
+  "resumen_por_caso": [
+    {
+      "caso": "anisótropo wy = 2, coherente",
+      "infidelidad_max_frft": 3.219646771412954e-15,
+      "infidelidad_max_fd": 0.024140465463628136,
+      "error_L2_max_frft": 3.6613724851055524e-08,
+      "desv_norma_max_frft": 5.573319583618286e-14,
+      "err_densidad_L1_max_frft": 2.646874666292511e-08
+    },
+    {
+      "caso": "anisótropo wy = sqrt2, coherente",
+      "infidelidad_max_frft": 2.3314683517128287e-15,
+      "infidelidad_max_fd": 0.006746246398604883,
+      "error_L2_max_frft": 3.661372481195874e-08,
+      "desv_norma_max_frft": 5.573319583618286e-14,
+      "err_densidad_L1_max_frft": 2.6468748700803084e-08
+    },
+    {
+      "caso": "isótropo, (phi00+phi10+i phi01)/sqrt3",
+      "infidelidad_max_frft": 1.4432899320127035e-15,
+      "infidelidad_max_fd": 5.9847981501159886e-05,
+      "error_L2_max_frft": 7.33193785938695e-11,
+      "desv_norma_max_frft": 5.484501741648273e-14,
+      "err_densidad_L1_max_frft": 4.877190283413113e-11
+    },
+    {
+      "caso": "isótropo, coherente",
+      "infidelidad_max_frft": 5.995204332975845e-15,
+      "infidelidad_max_fd": 0.0030702590454378953,
+      "error_L2_max_frft": 7.822395194900663e-08,
+      "desv_norma_max_frft": 7.771561172376096e-14,
+      "err_densidad_L1_max_frft": 5.599041209038947e-08
+    }
+  ],
+  "parametros": {
+    "N_por_eje": 96,
+    "L": 7.0,
+    "dx": 0.14432989690721648,
+    "tiempos": [
+      0.0,
+      0.7853981633974483,
+      1.5707963267948966,
+      2.356194490192345,
+      3.141592653589793,
+      3.9269908169872414,
+      4.71238898038469,
+      5.497787143782138,
+      6.283185307179586
+    ]
+  },
+  "criterios": [
+    {
+      "criterio": "2D: FrFT separable = exacta (1 - F máx., todos los casos)",
+      "valor": 5.995204332975845e-15,
+      "umbral": 1e-10,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "2D: fase global exp(-i(wx+wy)t/2) (error L2 máx.)",
+      "valor": 7.822395194900663e-08,
+      "umbral": 1e-06,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "2D: control numérico, Schrödinger FD cercano a la exacta (1 - F máx.)",
+      "valor": 0.024140465463628136,
+      "umbral": 0.05,
+      "tipo": "<=",
+      "cumple": true
+    }
+  ]
+}

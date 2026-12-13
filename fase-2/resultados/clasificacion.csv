@@ -1,0 +1,8 @@
+sistema,espectro,relacion_con_FrFT,categoria,infidelidad_max_FrFT,infidelidad_max_control_FD,experimento
+Oscilador armónico 1D,E_n = n + 1/2 (lineal),U(t) = e^{-it/2} F_t,exacta,6.661338147750939e-16,2.4532778884700512e-05,"03, 04"
+Oscilador armónico 2D (isótropo y anisótropo),wx(nx+1/2) + wy(ny+1/2),"F_{wx t} (x) F_{wy t}, FrFT por eje",separable (exacta),5.995204332975845e-15,0.024140465463628136,05
+Oscilador armónico 3D isótropo,"N + 3/2, degeneración (N+1)(N+2)/2",F_t (x) F_t (x) F_t,separable (exacta),3.097522238704187e-14,0.035555158624267946,06
+Oscilador en campo uniforme,n + 1/2 - f²/2 (lineal),FrFT centrada en x = f: T_f F_t T_f^-1,exacta (FrFT desplazada),6.661338147750939e-16,5.396564389692493e-06,07
+Oscilador anarmónico (λ = 0.001),≈ n + 1/2 + (3λ/4)(2n²+2n+1),mejor FrFT con 1 - F ∝ λ²,aproximada,0.0006955006811841802,4.74176759857059e-07,09
+Oscilador anarmónico (λ = 0.1),no lineal (cuadrático en n),ni la mejor FrFT sigue la evolución,"aproximada, fuera de su rango útil",0.5317858946484529,8.963312937282364e-05,09
+Pozo de potencial infinito,E_n ∝ n² (cuadrático),ninguna FrFT reproduce la evolución,no aplicable,0.8345860450108284,4.073880146682196e-05,08

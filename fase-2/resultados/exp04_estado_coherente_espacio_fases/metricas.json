@@ -1,0 +1,43 @@
+{
+  "A_desviacion_max_trayectoria_clasica": 1.7763568394002505e-15,
+  "A_desviacion_max_anchos": 8.382183835919932e-14,
+  "A_infidelidad_max_vs_analitica": 6.661338147750939e-16,
+  "B_error_relativo_rotacion_wigner_por_instante": [
+    6.767613157133846e-06,
+    6.0694970025549386e-05,
+    2.6282376087506e-05,
+    6.636216601366107e-05
+  ],
+  "B_integral_W0": 0.9986564672030092,
+  "B_minimo_W0_(negatividad)": -0.3073630469465916,
+  "criterios": [
+    {
+      "criterio": "Centroide sigue la órbita clásica (desv. máx.)",
+      "valor": 1.7763568394002505e-15,
+      "umbral": 1e-08,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Sin dispersión: sigma = 1/sqrt2 (desv. máx.)",
+      "valor": 8.382183835919932e-14,
+      "umbral": 1e-08,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "W(t) = W(0) rotada (error relativo máx., incluye interpolación)",
+      "valor": 6.636216601366107e-05,
+      "umbral": 0.001,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Normalización: integral de W = 1 (desv.)",
+      "valor": 0.0013435327969908428,
+      "umbral": 0.005,
+      "tipo": "<=",
+      "cumple": true
+    }
+  ]
+}

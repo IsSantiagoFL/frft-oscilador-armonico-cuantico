@@ -1,0 +1,124 @@
+{
+  "infidelidad_max_frft_centrada": 6.661338147750939e-16,
+  "error_L2_max_frft_centrada": 2.9608568416700454e-09,
+  "fidelidad_min_frft_ordinaria": 0.011108996538242176,
+  "infidelidad_max_fd": 5.396564389692493e-06,
+  "desviacion_max_ehrenfest": 4.134470543704083e-13,
+  "desviacion_max_ordinaria_vs_prediccion": 4.440892098500626e-16,
+  "barrido_fuerza": [
+    {
+      "f": 0.0,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 0.9999999999999998,
+      "fidelidad_ordinaria": 0.9999999999999998,
+      "fidelidad_ordinaria_predicha": 1.0
+    },
+    {
+      "f": 0.0,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 1.0000000000000002,
+      "fidelidad_ordinaria": 1.0000000000000002,
+      "fidelidad_ordinaria_predicha": 1.0
+    },
+    {
+      "f": 0.25,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 0.9999999999999998,
+      "fidelidad_ordinaria": 0.9394130628134759,
+      "fidelidad_ordinaria_predicha": 0.9394130628134758
+    },
+    {
+      "f": 0.25,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 1.0000000000000002,
+      "fidelidad_ordinaria": 0.8824969025845955,
+      "fidelidad_ordinaria_predicha": 0.8824969025845953
+    },
+    {
+      "f": 0.5,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 1.0,
+      "fidelidad_ordinaria": 0.778800783071405,
+      "fidelidad_ordinaria_predicha": 0.7788007830714049
+    },
+    {
+      "f": 0.5,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 0.9999999999999998,
+      "fidelidad_ordinaria": 0.6065306597126334,
+      "fidelidad_ordinaria_predicha": 0.6065306597126334
+    },
+    {
+      "f": 1.0,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 1.0000000000000002,
+      "fidelidad_ordinaria": 0.3678794411714425,
+      "fidelidad_ordinaria_predicha": 0.3678794411714424
+    },
+    {
+      "f": 1.0,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 1.0000000000000002,
+      "fidelidad_ordinaria": 0.13533528323661262,
+      "fidelidad_ordinaria_predicha": 0.1353352832366127
+    },
+    {
+      "f": 1.5,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 1.0000000000000002,
+      "fidelidad_ordinaria": 0.1053992245618644,
+      "fidelidad_ordinaria_predicha": 0.10539922456186439
+    },
+    {
+      "f": 1.5,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 0.9999999999999996,
+      "fidelidad_ordinaria": 0.011108996538242176,
+      "fidelidad_ordinaria_predicha": 0.011108996538242306
+    },
+    {
+      "f": 2.0,
+      "t": 1.5707963267948966,
+      "fidelidad_centrada": 0.9999999999999996,
+      "fidelidad_ordinaria": 0.018315638888734186,
+      "fidelidad_ordinaria_predicha": 0.01831563888873419
+    },
+    {
+      "f": 2.0,
+      "t": 3.141592653589793,
+      "fidelidad_centrada": 1.0,
+      "fidelidad_ordinaria": 0.0003354626279028141,
+      "fidelidad_ordinaria_predicha": 0.00033546262790251185
+    }
+  ],
+  "criterios": [
+    {
+      "criterio": "Campo: FrFT centrada = exacta (1 - F máx.)",
+      "valor": 6.661338147750939e-16,
+      "umbral": 1e-10,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Campo: fase exp(i f²t/2 - i t/2) (error L2 máx.)",
+      "valor": 2.9608568416700454e-09,
+      "umbral": 1e-06,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Campo: Ehrenfest (desv. máx.)",
+      "valor": 4.134470543704083e-13,
+      "umbral": 1e-08,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Campo: FrFT ordinaria sigue 1 - e^{-f²(1-cos t)} (desv. máx.)",
+      "valor": 4.440892098500626e-16,
+      "umbral": 1e-08,
+      "tipo": "<=",
+      "cumple": true
+    }
+  ]
+}

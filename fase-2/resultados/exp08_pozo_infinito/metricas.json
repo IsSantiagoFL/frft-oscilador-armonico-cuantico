@@ -1,0 +1,58 @@
+{
+  "por_estado": {
+    "G1 (reposo, x0=0)": {
+      "fidelidad_min_frft_omega_ajustado": 0.003751797131087478,
+      "fidelidad_min_mejor_frft_alpha_igual_omega_t": 0.41359102933374814,
+      "fidelidad_min_mejor_frft_cualquier_alpha": 0.4754248749120325,
+      "t_en_que_la_mejor_frft_cae_bajo_0.99": 1.1,
+      "fidelidad_min_schrodinger_fd": 0.9999996424092914,
+      "chequeo_nucleo_vs_espectral": 0.46607859095583765
+    },
+    "G2 (x0=-1, p0=3, rebota)": {
+      "fidelidad_min_frft_omega_ajustado": 0.0022586939088331034,
+      "fidelidad_min_mejor_frft_alpha_igual_omega_t": 0.15193735490058982,
+      "fidelidad_min_mejor_frft_cualquier_alpha": 0.16541395498917155,
+      "t_en_que_la_mejor_frft_cae_bajo_0.99": 0.8,
+      "fidelidad_min_schrodinger_fd": 0.9999592611985332,
+      "chequeo_nucleo_vs_espectral": 0.2569346831107068
+    }
+  },
+  "T_rev": 81.48733086305042,
+  "autocorrelacion_pozo_en_T_rev": 0.999999999999998,
+  "omegas_explorados": [
+    0.05,
+    40.0,
+    141
+  ],
+  "diferencia_frft_nucleo_vs_espectral": 6.036393607189439e-12,
+  "criterios": [
+    {
+      "criterio": "Pozo: FrFT espectral = FrFT por núcleo (dif. de fidelidad)",
+      "valor": 6.036393607189439e-12,
+      "umbral": 1e-08,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Pozo: control numérico FD (F mín.)",
+      "valor": 0.9999592611985332,
+      "umbral": 0.9999,
+      "tipo": ">=",
+      "cumple": true
+    },
+    {
+      "criterio": "Pozo: incluso la mejor FrFT (ω, α libres) pierde fidelidad (F mín.)",
+      "valor": 0.4754248749120325,
+      "umbral": 0.9,
+      "tipo": "<=",
+      "cumple": true
+    },
+    {
+      "criterio": "Pozo: reavivamiento exacto en T_rev (autocorrelación)",
+      "valor": 0.999999999999998,
+      "umbral": 0.999999,
+      "tipo": ">=",
+      "cumple": true
+    }
+  ]
+}

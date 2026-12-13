@@ -13,6 +13,6 @@ Versión actual identificada:
 - Estado: **versión actual de trabajo de la Fase 2**.
 - El documento continúa en desarrollo porque todavía deben incorporarse los cinco casos cuánticos adicionales registrados en `../../PENDIENTES.md`.
 
-> Nota técnica: el conector de GitHub disponible en este chat permite crear y editar archivos de texto, pero no adjuntar directamente archivos binarios PDF. La huella SHA-256 anterior identifica de manera inequívoca el PDF correcto que debe colocarse finalmente en este directorio.
+El PDF está en este directorio y su SHA-256 coincide con la huella registrada.
 
 Cuando se cierre la ampliación, este directorio deberá contener la versión final entregable de la Fase 2.

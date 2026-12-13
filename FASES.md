@@ -25,40 +25,33 @@ El proyecto de **Investigación Formativa de Mecánica Cuántica I** está organ
 
 ## Fase 2 — Resultados experimentales computacionales y simulaciones
 
-**Estado:** en desarrollo.
+**Estado:** en desarrollo. Las simulaciones están completadas y verificadas; falta integrarlas al informe.
 
 **Objetivo de la fase:** presentar los resultados obtenidos mediante experimentos computacionales y simulaciones numéricas del problema estudiado.
 
 **Entregable principal:**
 - **Trabajo de Investigación Formativa 2da Fase**.
 
-**Versión actual:**
-- oscilador armónico cuántico 1D;
-- espectro numérico y análisis de convergencia;
-- evolución temporal mediante Schrödinger;
-- evolución mediante Transformada Fraccional de Fourier;
-- comparación mediante fidelidad, norma y error de densidad;
-- análisis del dominio espacial;
-- estado coherente y rotación en espacio de fases.
+**Simulaciones completadas** (`fase-2/simulaciones/`, experimentos 01–09):
+- verificación de la versión base del oscilador 1D;
+- espectro numérico, convergencia y sensibilidad al dominio;
+- evolución mediante Schrödinger y mediante FrFT, comparadas con fidelidad, norma, error de densidad y error L2;
+- estado coherente y rotación de la función de Wigner;
+- tres sistemas donde la FrFT funciona: osciladores 2D y 3D y oscilador en campo uniforme;
+- dos sistemas donde deja de funcionar: pozo infinito y oscilador anarmónico;
+- explicación física y matemática y tabla de clasificación (`fase-2/ANALISIS_TEORICO.md`).
 
 **Pendiente dentro de esta fase:**
-- añadir tres sistemas cuánticos adicionales donde la relación con la FrFT funcione;
-- añadir dos sistemas donde deje de funcionar como propagador exacto;
-- explicar física y matemáticamente por qué ocurre esa diferencia;
-- integrar las nuevas simulaciones, tablas y figuras;
+- integrar las nuevas simulaciones, tablas y figuras al informe;
 - generar la versión final del entregable de la Fase 2.
 
 ---
 
 ## Fase 3 — Entregable final
 
-**Estado:** no iniciada.
+**Estado:** informe generado.
 
-La tercera fase forma parte obligatoria del proyecto de Investigación Formativa.
-
-**Entregable:** pendiente de registrar con precisión cuando se disponga de la indicación exacta del docente.
-
-No se asumirá ni inventará el contenido del tercer entregable. Cuando se conozca, deberá registrarse aquí antes de comenzar el trabajo correspondiente.
+**Entregable:** **Trabajo de Investigación Formativa 3ra Fase**. Es un informe extenso en PDF (`fase-3/entregables/informe/informe.pdf`) que reúne las simulaciones y el análisis de la Fase 2 ampliada; su carátula es la de la Fase 2 con «3RA FASE». Los pendientes de esta fase están registrados en `PENDIENTES.md`.
 
 ---
 
@@ -73,6 +66,7 @@ fase-1/
 
 fase-2/
     README.md
+    ANALISIS_TEORICO.md
     entregables/
     simulaciones/
     resultados/

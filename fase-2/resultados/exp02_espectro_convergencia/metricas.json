@@ -1,0 +1,45 @@
+{
+  "pendiente_convergencia_por_n": {
+    "0": 2.0009143645388536,
+    "1": 2.0016550729454816,
+    "2": 2.0024901928966004,
+    "3": 2.003388642930211,
+    "4": 2.0043209461261924,
+    "5": 2.005277331457467,
+    "6": 2.006254062207126,
+    "7": 2.007249647678155,
+    "8": 2.008263592557356,
+    "9": 2.009295910497196
+  },
+  "max_desviacion_relativa_vs_prediccion_N512": 0.0005816156507756354,
+  "error_relativo_N2048_n0": 3.810989140928811e-06,
+  "L_minimo_para_error_dominio_1e-10": {
+    "0": 5.0,
+    "1": 6.0,
+    "2": 6.0,
+    "3": 6.0,
+    "4": 8.0,
+    "5": 8.0,
+    "6": 8.0,
+    "7": 8.0,
+    "8": 8.0,
+    "9": 8.0
+  },
+  "nota": "El error de dominio es despreciable si L >~ punto de retorno + 3.",
+  "criterios": [
+    {
+      "criterio": "Orden de convergencia mínimo (esperado 2)",
+      "valor": 2.0009143645388536,
+      "umbral": 1.95,
+      "tipo": ">=",
+      "cumple": true
+    },
+    {
+      "criterio": "Error FD = predicción dx²(2n²+2n+1)/32 (desv. relativa, N=512)",
+      "valor": 0.0005816156507756354,
+      "umbral": 0.01,
+      "tipo": "<=",
+      "cumple": true
+    }
+  ]
+}
