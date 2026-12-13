@@ -1,0 +1,93 @@
+\section{Marco teórico}
+
+\subsection{Evolución temporal cuántica}
+
+Para un Hamiltoniano independiente del tiempo,
+\begin{equation}
+    i\hbar \frac{\partial}{\partial t}\ket{\psi(t)}
+    =
+    \hat{H}\ket{\psi(t)},
+\end{equation}
+la evolución está determinada por
+\begin{equation}
+    \ket{\psi(t)}
+    =
+    e^{-i\hat{H}t/\hbar}\ket{\psi(0)}.
+\end{equation}
+
+Si
+\begin{equation}
+    \hat{H}\ket{n}=E_n\ket{n},
+\end{equation}
+y
+\begin{equation}
+    \ket{\psi(0)}=\sum_n c_n\ket{n},
+\end{equation}
+entonces
+\begin{equation}
+    \ket{\psi(t)}
+    =
+    \sum_n c_n e^{-iE_nt/\hbar}\ket{n}.
+\end{equation}
+
+\subsection{Oscilador armónico cuántico}
+
+En unidades adimensionales con
+\begin{equation}
+    \hbar=m=\omega=1,
+\end{equation}
+el Hamiltoniano unidimensional es
+\begin{equation}
+    \hat{H}
+    =
+    \frac{1}{2}
+    \left(
+        -\frac{d^2}{dx^2}+x^2
+    \right),
+\end{equation}
+con espectro
+\begin{equation}
+    E_n=n+\frac{1}{2}.
+\end{equation}
+
+La dependencia lineal de \(E_n\) respecto de \(n\) será una pieza central para interpretar la relación con la FrFT.
+
+\subsection{Transformada Fraccional de Fourier}
+
+La FrFT de orden o ángulo \(\alpha\) puede expresarse mediante un operador
+\begin{equation}
+    \mathcal{F}_{\alpha},
+\end{equation}
+que generaliza continuamente la identidad y la Transformada de Fourier ordinaria. Las funciones de Hermite constituyen autofunciones de este operador, de modo que
+\begin{equation}
+    \mathcal{F}_{\alpha}\phi_n
+    =
+    e^{-in\alpha}\phi_n,
+\end{equation}
+salvo convenciones globales de fase.
+
+Para el oscilador armónico,
+\begin{equation}
+    e^{-iE_nt}
+    =
+    e^{-it/2}e^{-int},
+\end{equation}
+por lo que la evolución temporal y la FrFT difieren únicamente en una fase global cuando \(\alpha=t\) en las unidades adoptadas.
+
+\subsection{Hamiltonianos cuadráticos}
+
+La correspondencia debe entenderse dentro de la estructura más general de Hamiltonianos cuadráticos. En sistemas separables de varias dimensiones, el propagador puede factorizarse en transformaciones asociadas a cada coordenada cuando no existen términos de acoplamiento que impidan dicha separación.
+
+\subsection{Espectros no lineales y pérdida de equivalencia}
+
+En sistemas como el pozo infinito unidimensional,
+\begin{equation}
+    E_n\propto n^2,
+\end{equation}
+por lo que la fase dinámica
+\begin{equation}
+    e^{-iE_nt/\hbar}
+\end{equation}
+ya no depende linealmente de \(n\). En consecuencia, una FrFT ordinaria, cuyas fases en la base correspondiente son lineales en el índice, no puede reproducir en general la propagación exacta para tiempos arbitrarios.
+
+Esta diferencia espectral será utilizada como criterio físico y matemático para distinguir sistemas exactos, separables, aproximados y no aplicables.
