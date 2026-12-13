@@ -1,81 +1,106 @@
 \section{Metodología}
 
-La investigación será teórico--computacional. Las simulaciones se implementarán en Python utilizando NumPy, SciPy, pandas y Matplotlib. Se mantendrán las unidades adimensionales empleadas en la Fase 2 cuando sean compatibles con el sistema estudiado.
+La investigación es teórico--computacional. Las simulaciones se implementan en Python utilizando NumPy, SciPy, pandas y Matplotlib.
 
-\subsection{Caso base: oscilador armónico 1D}
+\subsection{Configuración base heredada de la Fase 2}
 
-La implementación de Fase 2 se utilizará como referencia de validación. Se compararán:
+El caso de referencia se trabaja en unidades adimensionales
+\begin{equation}
+    \hbar=m=\omega=1,
+\end{equation}
+de modo que el Hamiltoniano del oscilador armónico unidimensional es
+\begin{equation}
+    \hat H=
+    \frac{1}{2}
+    \left(
+        -\frac{d^2}{dx^2}+x^2
+    \right).
+    \label{eq:hamiltoniano_ho_1d}
+\end{equation}
+
+El espectro teórico es
+\begin{equation}
+    E_n=n+\frac{1}{2}.
+\end{equation}
+
+La ecuación de Schrödinger se resuelve numéricamente mediante diferencias finitas de segundo orden. En la comparación principal de Fase 2 se empleó el dominio
+\begin{equation}
+    x\in[-8,8]
+\end{equation}
+con \(N=512\) puntos interiores.
+
+La evolución temporal se calcula de manera independiente mediante:
 \begin{enumerate}
-    \item evolución espectral analítica;
-    \item evolución numérica mediante el operador Hamiltoniano discretizado;
-    \item evolución mediante FrFT.
+    \item expansión espectral analítica;
+    \item aplicación numérica del operador \(e^{-i\hat Ht}\);
+    \item núcleo integral de la Transformada Fraccional de Fourier.
 \end{enumerate}
+
+\subsection{Indicadores cuantitativos}
+
+La fidelidad se define como
+\begin{equation}
+    \mathcal F=
+    \left|
+        \braket{\psi_{\mathrm{ref}}|\psi_{\mathrm{num}}}
+    \right|^2,
+\end{equation}
+para estados normalizados.
+
+El error de normalización es
+\begin{equation}
+    \varepsilon_N=
+    \left|
+        \braket{\psi|\psi}-1
+    \right|.
+\end{equation}
+
+Además se emplea el error integrado entre densidades de probabilidad. Para las nuevas simulaciones de Fase 3 se conservará la misma convención de comparación, extendida a las integrales multidimensionales correspondientes.
 
 \subsection{Extensiones donde la FrFT funciona}
 
 Se estudiarán:
 \begin{enumerate}
-    \item oscilador armónico cuántico 2D;
-    \item oscilador armónico cuántico 3D;
-    \item un tercer sistema cuadrático seleccionado por su estructura canónica y separabilidad.
+    \item oscilador armónico cuántico bidimensional;
+    \item oscilador armónico cuántico tridimensional;
+    \item un tercer sistema cuadrático seleccionado por su estructura y separabilidad.
 \end{enumerate}
 
-Para los casos separables se verificará si el propagador puede escribirse como producto tensorial de transformaciones fraccionarias unidimensionales.
+Para los sistemas separables se analizará la factorización
+\begin{equation}
+    \hat U(t)=
+    \hat U_x(t)\otimes
+    \hat U_y(t)
+\end{equation}
+y, en tres dimensiones,
+\begin{equation}
+    \hat U(t)=
+    \hat U_x(t)\otimes
+    \hat U_y(t)\otimes
+    \hat U_z(t),
+\end{equation}
+contrastándola con productos de transformaciones fraccionarias unidimensionales.
 
-\subsection{Contraejemplos}
+\subsection{Casos donde la FrFT ordinaria deja de ser exacta}
 
-Se analizarán:
+El primer contraejemplo será el pozo infinito unidimensional, cuyo espectro presenta dependencia cuadrática con el índice cuántico. Se seleccionará además un segundo sistema elemental de Mecánica Cuántica I con estructura espectral distinta a la del oscilador armónico.
+
+Para cada contraejemplo se comparará:
 \begin{enumerate}
-    \item pozo infinito unidimensional;
-    \item un segundo sistema elemental de Mecánica Cuántica I seleccionado para contrastar la estructura espectral.
+    \item propagación de referencia obtenida a partir de su Hamiltoniano;
+    \item propagación obtenida al aplicar una FrFT ordinaria;
+    \item fidelidad, norma y diferencia entre densidades.
 \end{enumerate}
-
-La propagación exacta o numérica será comparada con una FrFT ordinaria aplicada bajo condiciones equivalentes.
-
-\subsection{Métricas}
-
-La fidelidad se calculará como
-\begin{equation}
-    \mathcal{F}
-    =
-    \frac{
-        \left|\braket{\psi_{\mathrm{ref}}|\psi_{\mathrm{test}}}\right|^2
-    }{
-        \braket{\psi_{\mathrm{ref}}|\psi_{\mathrm{ref}}}
-        \braket{\psi_{\mathrm{test}}|\psi_{\mathrm{test}}}
-    }.
-\end{equation}
-
-También se evaluará la norma
-\begin{equation}
-    \mathcal{N}
-    =
-    \int |\psi|^2\,dx
-\end{equation}
-y el error de densidad
-\begin{equation}
-    \varepsilon_{\rho}
-    =
-    \left[
-    \int
-    \left(
-        |\psi_{\mathrm{ref}}|^2-
-        |\psi_{\mathrm{test}}|^2
-    \right)^2 dx
-    \right]^{1/2}.
-\end{equation}
-
-En dimensiones superiores se utilizarán las integrales multidimensionales correspondientes.
 
 \subsection{Control numérico}
 
-Se realizarán pruebas de convergencia frente a:
+Se verificarán:
 \begin{itemize}
-    \item resolución espacial;
-    \item tamaño del dominio;
-    \item número de estados utilizados en expansiones espectrales;
-    \item paso temporal cuando corresponda;
-    \item normalización de los estados.
+    \item convergencia frente a la resolución espacial;
+    \item sensibilidad al tamaño del dominio;
+    \item conservación de la norma;
+    \item consistencia frente al número de estados de una expansión espectral;
+    \item estabilidad de las métricas bajo refinamiento numérico.
 \end{itemize}
 
-Los resultados se almacenarán de manera reproducible dentro de la estructura de Fase 3 del repositorio.
+Los resultados nuevos se almacenarán en directorios propios de Fase 3 para no modificar los archivos históricos de la Fase 2.
