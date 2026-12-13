@@ -1,0 +1,81 @@
+\section{Metodología}
+
+La investigación será teórico--computacional. Las simulaciones se implementarán en Python utilizando NumPy, SciPy, pandas y Matplotlib. Se mantendrán las unidades adimensionales empleadas en la Fase 2 cuando sean compatibles con el sistema estudiado.
+
+\subsection{Caso base: oscilador armónico 1D}
+
+La implementación de Fase 2 se utilizará como referencia de validación. Se compararán:
+\begin{enumerate}
+    \item evolución espectral analítica;
+    \item evolución numérica mediante el operador Hamiltoniano discretizado;
+    \item evolución mediante FrFT.
+\end{enumerate}
+
+\subsection{Extensiones donde la FrFT funciona}
+
+Se estudiarán:
+\begin{enumerate}
+    \item oscilador armónico cuántico 2D;
+    \item oscilador armónico cuántico 3D;
+    \item un tercer sistema cuadrático seleccionado por su estructura canónica y separabilidad.
+\end{enumerate}
+
+Para los casos separables se verificará si el propagador puede escribirse como producto tensorial de transformaciones fraccionarias unidimensionales.
+
+\subsection{Contraejemplos}
+
+Se analizarán:
+\begin{enumerate}
+    \item pozo infinito unidimensional;
+    \item un segundo sistema elemental de Mecánica Cuántica I seleccionado para contrastar la estructura espectral.
+\end{enumerate}
+
+La propagación exacta o numérica será comparada con una FrFT ordinaria aplicada bajo condiciones equivalentes.
+
+\subsection{Métricas}
+
+La fidelidad se calculará como
+\begin{equation}
+    \mathcal{F}
+    =
+    \frac{
+        \left|\braket{\psi_{\mathrm{ref}}|\psi_{\mathrm{test}}}\right|^2
+    }{
+        \braket{\psi_{\mathrm{ref}}|\psi_{\mathrm{ref}}}
+        \braket{\psi_{\mathrm{test}}|\psi_{\mathrm{test}}}
+    }.
+\end{equation}
+
+También se evaluará la norma
+\begin{equation}
+    \mathcal{N}
+    =
+    \int |\psi|^2\,dx
+\end{equation}
+y el error de densidad
+\begin{equation}
+    \varepsilon_{\rho}
+    =
+    \left[
+    \int
+    \left(
+        |\psi_{\mathrm{ref}}|^2-
+        |\psi_{\mathrm{test}}|^2
+    \right)^2 dx
+    \right]^{1/2}.
+\end{equation}
+
+En dimensiones superiores se utilizarán las integrales multidimensionales correspondientes.
+
+\subsection{Control numérico}
+
+Se realizarán pruebas de convergencia frente a:
+\begin{itemize}
+    \item resolución espacial;
+    \item tamaño del dominio;
+    \item número de estados utilizados en expansiones espectrales;
+    \item paso temporal cuando corresponda;
+    \item normalización de los estados.
+\end{itemize}
+
+Los resultados se almacenarán de manera reproducible dentro de la estructura de Fase 3 del repositorio.
