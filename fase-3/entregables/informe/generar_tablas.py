@@ -44,13 +44,13 @@ def leer_json(exp):
     return json.loads((RES / exp / "metricas.json").read_text(encoding="utf-8"))
 
 
-# 1. Verificación de la versión base
-t = pd.read_csv(RES / "exp01_verificacion_base" / "comparacion_guardado_vs_recalculado.csv")
-nombres = {"fidelidad_frft": "Fidelidad FrFT", "fidelidad_schrodinger_numerico": "Fidelidad Schrödinger numérico",
-           "norma_frft": "Norma FrFT", "norma_fd": "Norma Schrödinger numérico"}
-filas = [f"{nombres.get(r.magnitud, '$E_' + r.magnitud[2:] + '$')} & {fijo(r.guardado, 10)} & "
-         f"{fijo(r.recalculado, 10)} & {num(r.diferencia)} \\\\" for r in t.itertuples()]
-guardar("t01_verificacion", "\n".join(filas))
+# 1. Propagación de (phi0+phi1)/sqrt2 hasta t = pi/3 (N = 512, L = 8)
+m1 = leer_json("exp01_verificacion_base")["recalculado"]
+guardar("t01_verificacion", "\n".join([
+    f"Fidelidad frente a la solución espectral & {fijo(m1['fidelidad_frft'], 10)} & {fijo(m1['fidelidad_schrodinger_numerico'], 10)} \\\\",
+    f"Norma & {fijo(m1['norma_frft'], 10)} & {fijo(m1['norma_fd'], 10)} \\\\",
+    f"Infidelidad $1-F$ & {num(max(1 - m1['fidelidad_frft'], 0))} & {num(1 - m1['fidelidad_schrodinger_numerico'])} \\\\",
+]))
 
 # 2. Convergencia
 c = pd.read_csv(RES / "exp02_espectro_convergencia" / "convergencia_dx.csv")
